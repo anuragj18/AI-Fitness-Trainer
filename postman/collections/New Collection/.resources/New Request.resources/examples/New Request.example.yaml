@@ -1,0 +1,45 @@
+$kind: http-example
+request:
+  url: http://localhost:5000/api/diet/create
+  method: POST
+  headers:
+    Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNjUxYTIyOThjN2Y3YWVjYmRmZTliZCIsImlhdCI6MTc4NTE4NTc4MywiZXhwIjoxNzg1NzkwNTgzfQ.by-61K-bAYS_NOw4sADGwoNr8aMOKc4RmwmejTxHIF4
+  body:
+    type: json
+    content: "{\r
+
+      \    \"age\": 23,\r
+
+      \    \"gender\": \"Male\",\r
+
+      \    \"height\": 175,\r
+
+      \    \"weight\": 72,\r
+
+      \    \"goal\": \"Muscle Gain\",\r
+
+      \    \"dietPreference\": \"Vegetarian\",\r
+
+      \    \"mealsPerDay\": 5\r
+
+      }"
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    x-powered-by: Express
+    access-control-allow-origin: "*"
+    content-type: application/json; charset=utf-8
+    content-length: "43"
+    etag: W/"2b-78PFN7SlzXj83gVSDX5xr+1WzzQ"
+    date: Tue, 04 Aug 2026 19:16:22 GMT
+    connection: keep-alive
+    keep-alive: timeout=5
+  body:
+    type: json
+    content: |-
+      {
+        "success": false,
+        "message": "Invalid Token"
+      }
+order: 1785871169084
