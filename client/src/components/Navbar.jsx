@@ -6,7 +6,7 @@ const Navbar = () => {
 
     const navigate = useNavigate();
     const [menuOpen, setMenuOpen] = useState(false);
-
+    const token = localStorage.getItem("token");
     const logout = () => {
 
         localStorage.clear();
@@ -16,10 +16,9 @@ const Navbar = () => {
 
     const navClass = ({ isActive }) =>
 
-        `block px-4 py-2 rounded-xl transition-all duration-300 ${
-            isActive
-                ? "bg-blue-600 text-white shadow-md"
-                : "text-gray-700 hover:bg-blue-100 hover:text-blue-700"
+        `block px-4 py-2 rounded-xl transition-all duration-300 ${isActive
+            ? "bg-blue-600 text-white shadow-md"
+            : "text-gray-700 hover:bg-blue-100 hover:text-blue-700"
         }`;
 
     return (
@@ -32,7 +31,7 @@ const Navbar = () => {
 
                 <div
                     className="flex items-center gap-3 cursor-pointer"
-                    onClick={() => navigate("/dashboard")}
+                    onClick={() => navigate(token ? "/dashboard" : "/")}
                 >
 
                     <div className="bg-blue-600 p-2 rounded-xl">
@@ -63,44 +62,61 @@ const Navbar = () => {
 
                 <div className="hidden lg:flex items-center gap-3">
 
-                    <NavLink to="/dashboard" className={navClass}>
-                        Dashboard
-                    </NavLink>
+                    {token ? (
+                        <>
+                            <NavLink to="/dashboard" className={navClass}>
+                                Dashboard
+                            </NavLink>
 
-                    <NavLink to="/workout" className={navClass}>
-                        Workout
-                    </NavLink>
+                            <NavLink to="/workout" className={navClass}>
+                                Workout
+                            </NavLink>
 
-                    <NavLink to="/diet" className={navClass}>
-                        Diet
-                    </NavLink>
+                            <NavLink to="/diet" className={navClass}>
+                                Diet
+                            </NavLink>
 
-                    <NavLink to="/diet/history" className={navClass}>
-                        Diet History
-                    </NavLink>
+                            <NavLink to="/diet/history" className={navClass}>
+                                Diet History
+                            </NavLink>
 
-                    <NavLink to="/progress" className={navClass}>
-                        Progress
-                    </NavLink>
+                            <NavLink to="/progress" className={navClass}>
+                                Progress
+                            </NavLink>
 
-                    <NavLink to="/chatbot" className={navClass}>
-                        AI Coach
-                    </NavLink>
+                            <NavLink to="/chatbot" className={navClass}>
+                                AI Coach
+                            </NavLink>
 
-                    <NavLink to="/profile" className={navClass}>
-                        Profile
-                    </NavLink>
+                            <NavLink to="/profile" className={navClass}>
+                                Profile
+                            </NavLink>
 
-                    <button
-                        onClick={logout}
-                        className="flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl transition"
-                    >
+                            <button
+                                onClick={logout}
+                                className="flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl transition"
+                            >
+                                <LogOut size={18} />
+                                Logout
+                            </button>
+                        </>
+                    ) : (
+                        <>
+                            <NavLink
+                                to="/login"
+                                className="px-5 py-2 rounded-xl text-blue-600 hover:bg-blue-100 transition"
+                            >
+                                Login
+                            </NavLink>
 
-                        <LogOut size={18} />
-
-                        Logout
-
-                    </button>
+                            <NavLink
+                                to="/signup"
+                                className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white transition"
+                            >
+                                Sign Up
+                            </NavLink>
+                        </>
+                    )}
 
                 </div>
 
@@ -128,82 +144,106 @@ const Navbar = () => {
             {/* Mobile Menu */}
 
             {
-
                 menuOpen && (
 
                     <div className="lg:hidden px-6 pb-6 space-y-3 bg-white border-t">
 
-                        <NavLink
-                            to="/dashboard"
-                            className={navClass}
-                            onClick={() => setMenuOpen(false)}
-                        >
-                            Dashboard
-                        </NavLink>
+                        {token ? (
 
-                        <NavLink
-                            to="/workout"
-                            className={navClass}
-                            onClick={() => setMenuOpen(false)}
-                        >
-                            Workout
-                        </NavLink>
+                            <>
+                                <NavLink
+                                    to="/dashboard"
+                                    className={navClass}
+                                    onClick={() => setMenuOpen(false)}
+                                >
+                                    Dashboard
+                                </NavLink>
 
-                        <NavLink
-                            to="/diet"
-                            className={navClass}
-                            onClick={() => setMenuOpen(false)}
-                        >
-                            Diet
-                        </NavLink>
+                                <NavLink
+                                    to="/workout"
+                                    className={navClass}
+                                    onClick={() => setMenuOpen(false)}
+                                >
+                                    Workout
+                                </NavLink>
 
-                        <NavLink
-                            to="/diet/history"
-                            className={navClass}
-                            onClick={() => setMenuOpen(false)}
-                        >
-                            Diet History
-                        </NavLink>
+                                <NavLink
+                                    to="/diet"
+                                    className={navClass}
+                                    onClick={() => setMenuOpen(false)}
+                                >
+                                    Diet
+                                </NavLink>
 
-                        <NavLink
-                            to="/progress"
-                            className={navClass}
-                            onClick={() => setMenuOpen(false)}
-                        >
-                            Progress
-                        </NavLink>
+                                <NavLink
+                                    to="/diet/history"
+                                    className={navClass}
+                                    onClick={() => setMenuOpen(false)}
+                                >
+                                    Diet History
+                                </NavLink>
 
-                        <NavLink
-                            to="/chatbot"
-                            className={navClass}
-                            onClick={() => setMenuOpen(false)}
-                        >
-                            AI Coach
-                        </NavLink>
+                                <NavLink
+                                    to="/progress"
+                                    className={navClass}
+                                    onClick={() => setMenuOpen(false)}
+                                >
+                                    Progress
+                                </NavLink>
 
-                        <NavLink
-                            to="/profile"
-                            className={navClass}
-                            onClick={() => setMenuOpen(false)}
-                        >
-                            Profile
-                        </NavLink>
+                                <NavLink
+                                    to="/chatbot"
+                                    className={navClass}
+                                    onClick={() => setMenuOpen(false)}
+                                >
+                                    AI Coach
+                                </NavLink>
 
-                        <button
-                            onClick={logout}
-                            className="w-full flex items-center justify-center gap-2 bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl"
-                        >
+                                <NavLink
+                                    to="/profile"
+                                    className={navClass}
+                                    onClick={() => setMenuOpen(false)}
+                                >
+                                    Profile
+                                </NavLink>
 
-                            <LogOut size={18} />
+                                <button
+                                    onClick={() => {
+                                        setMenuOpen(false);
+                                        logout();
+                                    }}
+                                    className="w-full flex items-center justify-center gap-2 bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl transition"
+                                >
+                                    <LogOut size={18} />
+                                    Logout
+                                </button>
+                            </>
 
-                            Logout
+                        ) : (
 
-                        </button>
+                            <>
+                                <NavLink
+                                    to="/login"
+                                    className={navClass}
+                                    onClick={() => setMenuOpen(false)}
+                                >
+                                    Login
+                                </NavLink>
+
+                                <NavLink
+                                    to="/signup"
+                                    className={navClass}
+                                    onClick={() => setMenuOpen(false)}
+                                >
+                                    Sign Up
+                                </NavLink>
+                            </>
+
+                        )}
 
                     </div>
 
                 )
-
             }
 
         </nav>

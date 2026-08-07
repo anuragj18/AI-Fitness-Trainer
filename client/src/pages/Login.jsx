@@ -1,6 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 const Login = () => {
     const navigate = useNavigate();
@@ -10,17 +11,22 @@ const Login = () => {
         password: "",
     });
 
+
     const handleChange = (e) => {
         setFormData({
             ...formData,
             [e.target.name]: e.target.value,
         });
     };
-
+    const [loading, setLoading] = useState(false);
     const handleSubmit = async (e) => {
+
         e.preventDefault();
 
         try {
+
+            setLoading(true);
+
             const response = await axios.post(
                 `${import.meta.env.VITE_API_URL}/auth/login`,
                 formData
@@ -29,12 +35,28 @@ const Login = () => {
             localStorage.setItem("token", response.data.token);
             localStorage.setItem("user", JSON.stringify(response.data.user));
 
-            alert(response.data.message);
-            navigate("/dashboard");
+            if (response.data.user?.email) {
+                localStorage.setItem("email", response.data.user.email);
+            }
+
+            toast.success(response.data.message || "Login Successful! 🎉");
+
+            setTimeout(() => {
+                navigate("/dashboard");
+            }, 1000);
 
         } catch (error) {
-            alert(error.response?.data?.message || "Login Failed");
+
+            toast.error(
+                error.response?.data?.message || "Login Failed!"
+            );
+
+        } finally {
+
+            setLoading(false);
+
         }
+
     };
 
     return (
@@ -62,9 +84,10 @@ const Login = () => {
                     />
                     <button
                         type="submit"
-                        className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition"
+                        disabled={loading}
+                        className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white py-3 rounded-lg transition duration-300"
                     >
-                        Login
+                        {loading ? "Signing In..." : "Login 🚀"}
                     </button>
                 </form>
                 <p className="text-center mt-5">
