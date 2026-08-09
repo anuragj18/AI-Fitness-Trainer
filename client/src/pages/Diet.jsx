@@ -1,7 +1,15 @@
 import { useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { Salad, Sparkles, UtensilsCrossed } from "lucide-react";
 import LoadingSpinner from "../components/LoadingSpinner";
+
+const MEAL_ICONS = {
+    Breakfast: "🥣",
+    Lunch: "🍚",
+    Snack: "🍎",
+    Dinner: "🍛"
+};
 
 const Diet = () => {
 
@@ -128,25 +136,74 @@ const Diet = () => {
         }
 
     };
+
+    const inputClass = "rounded-xl px-4 py-3 text-sm sm:text-base outline-none transition";
+
+    const inputStyle = {
+        backgroundColor: "#F4F7F2",
+        border: "1px solid #DCE6D7",
+        color: "#1B221F"
+    };
+
+    const focusHandlers = {
+        onFocus: (e) => (e.target.style.borderColor = "#16423C"),
+        onBlur: (e) => (e.target.style.borderColor = "#DCE6D7")
+    };
+
     return (
 
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 py-10">
+    <div
+        className="min-h-screen py-6 sm:py-10"
+        style={{ backgroundColor: "#F4F7F2" }}
+    >
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Font import — move to index.html for production */}
+
+        <style>{`
+            @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+            .font-display { font-family: 'Space Grotesk', sans-serif; }
+            .font-body { font-family: 'Inter', sans-serif; }
+        `}</style>
+
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 font-body">
 
             {/* Form Card */}
 
-            <div className="bg-white rounded-3xl shadow-xl p-6 md:p-10">
+            <div
 
-                <div className="text-center">
+                className="rounded-3xl shadow-sm p-5 sm:p-10"
 
-                    <h1 className="text-4xl md:text-5xl font-bold">
+                style={{ backgroundColor: "#FFFFFF", border: "1px solid #E4E9E1" }}
 
-                        🥗 AI Diet Planner
+            >
+
+                <div className="flex flex-col items-center text-center">
+
+                    <div
+
+                        className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4"
+
+                        style={{ backgroundColor: "#16423C" }}
+
+                    >
+
+                        <Salad className="text-white" size={26} />
+
+                    </div>
+
+                    <h1
+
+                        className="font-display text-2xl sm:text-4xl lg:text-5xl font-bold"
+
+                        style={{ color: "#16423C" }}
+
+                    >
+
+                        AI Diet Planner
 
                     </h1>
 
-                    <p className="mt-4 text-lg text-gray-500">
+                    <p className="mt-3 text-sm sm:text-lg max-w-xl" style={{ color: "#6B7A73" }}>
 
                         Generate a personalized AI diet plan based on your body and fitness goals.
 
@@ -156,10 +213,10 @@ const Diet = () => {
 
                 <form
                     onSubmit={handleSubmit}
-                    className="mt-10"
+                    className="mt-8 sm:mt-10"
                 >
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
 
                         <input
                             type="number"
@@ -167,7 +224,9 @@ const Diet = () => {
                             placeholder="Age"
                             value={formData.age}
                             onChange={handleChange}
-                            className="border rounded-xl px-4 py-3 focus:ring-2 focus:ring-green-500 outline-none"
+                            className={inputClass}
+                            style={inputStyle}
+                            {...focusHandlers}
                             required
                         />
 
@@ -175,7 +234,9 @@ const Diet = () => {
                             name="gender"
                             value={formData.gender}
                             onChange={handleChange}
-                            className="border rounded-xl px-4 py-3 focus:ring-2 focus:ring-green-500 outline-none"
+                            className={inputClass}
+                            style={inputStyle}
+                            {...focusHandlers}
                             required
                         >
                             <option value="">Gender</option>
@@ -189,7 +250,9 @@ const Diet = () => {
                             placeholder="Height (cm)"
                             value={formData.height}
                             onChange={handleChange}
-                            className="border rounded-xl px-4 py-3 focus:ring-2 focus:ring-green-500 outline-none"
+                            className={inputClass}
+                            style={inputStyle}
+                            {...focusHandlers}
                             required
                         />
 
@@ -199,7 +262,9 @@ const Diet = () => {
                             placeholder="Weight (kg)"
                             value={formData.weight}
                             onChange={handleChange}
-                            className="border rounded-xl px-4 py-3 focus:ring-2 focus:ring-green-500 outline-none"
+                            className={inputClass}
+                            style={inputStyle}
+                            {...focusHandlers}
                             required
                         />
 
@@ -207,7 +272,9 @@ const Diet = () => {
                             name="goal"
                             value={formData.goal}
                             onChange={handleChange}
-                            className="border rounded-xl px-4 py-3 focus:ring-2 focus:ring-green-500 outline-none"
+                            className={inputClass}
+                            style={inputStyle}
+                            {...focusHandlers}
                             required
                         >
                             <option value="">Goal</option>
@@ -220,7 +287,9 @@ const Diet = () => {
                             name="dietPreference"
                             value={formData.dietPreference}
                             onChange={handleChange}
-                            className="border rounded-xl px-4 py-3 focus:ring-2 focus:ring-green-500 outline-none"
+                            className={inputClass}
+                            style={inputStyle}
+                            {...focusHandlers}
                             required
                         >
                             <option value="">Diet Preference</option>
@@ -237,7 +306,9 @@ const Diet = () => {
                                 placeholder="Meals Per Day"
                                 value={formData.mealsPerDay}
                                 onChange={handleChange}
-                                className="w-full border rounded-xl px-4 py-3 focus:ring-2 focus:ring-green-500 outline-none"
+                                className={`w-full ${inputClass}`}
+                                style={inputStyle}
+                                {...focusHandlers}
                                 required
                             />
 
@@ -248,8 +319,11 @@ const Diet = () => {
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="w-full bg-green-600 hover:bg-green-700 disabled:bg-gray-400 text-white py-4 rounded-xl font-semibold transition"
+                                className="w-full flex items-center justify-center gap-2 text-white py-3.5 sm:py-4 rounded-xl font-semibold transition disabled:opacity-50"
+                                style={{ backgroundColor: "#16423C" }}
                             >
+
+                                <Sparkles size={18} />
 
                                 {loading ? "Generating Diet..." : "Generate AI Diet"}
 
@@ -273,21 +347,39 @@ const Diet = () => {
 
                 {!loading && !diet && (
 
-                    <div className="mt-10 bg-green-50 border border-green-100 rounded-2xl p-8 text-center">
+                    <div
 
-                        <div className="text-6xl">
+                        className="mt-8 sm:mt-10 rounded-2xl p-6 sm:p-8 text-center"
 
-                            🥗
+                        style={{ backgroundColor: "#EFF4EC", border: "1px solid #DCE6D7" }}
+
+                    >
+
+                        <div
+
+                            className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4"
+
+                            style={{ backgroundColor: "#FFFFFF" }}
+
+                        >
+
+                            <Salad size={26} style={{ color: "#16423C" }} />
 
                         </div>
 
-                        <h2 className="text-2xl font-bold mt-5">
+                        <h2
+
+                            className="font-display text-xl sm:text-2xl font-bold"
+
+                            style={{ color: "#16423C" }}
+
+                        >
 
                             Healthy Eating Starts Here
 
                         </h2>
 
-                        <p className="mt-4 text-gray-600">
+                        <p className="mt-3 text-sm sm:text-base" style={{ color: "#6B7A73" }}>
 
                             Fill in your details above and let AI generate
                             a personalized diet plan for you.
@@ -302,17 +394,29 @@ const Diet = () => {
 
            {diet?.dietPlan && (
 
-    <div className="mt-14">
+    <div className="mt-10 sm:mt-14">
 
-        <div className="text-center mb-10">
+        <div className="text-center mb-8 sm:mb-10">
 
-            <h2 className="text-4xl font-bold text-gray-900">
+            <div className="flex items-center justify-center gap-2">
 
-                🍽 Your Personalized AI Diet Plan
+                <UtensilsCrossed size={24} style={{ color: "#16423C" }} />
 
-            </h2>
+                <h2
 
-            <p className="text-gray-500 mt-3">
+                    className="font-display text-2xl sm:text-4xl font-bold"
+
+                    style={{ color: "#16423C" }}
+
+                >
+
+                    Your Personalized AI Diet Plan
+
+                </h2>
+
+            </div>
+
+            <p className="mt-3 text-sm sm:text-base" style={{ color: "#6B7A73" }}>
 
                 AI generated a healthy meal plan based on your profile.
 
@@ -320,31 +424,33 @@ const Diet = () => {
 
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
 
             {
 
                 Object.entries(diet.dietPlan).map(([mealName, foods]) => {
 
-                    let icon = "🍽";
-
-                    if (mealName === "Breakfast") icon = "🥣";
-                    else if (mealName === "Lunch") icon = "🍚";
-                    else if (mealName === "Snack") icon = "🍎";
-                    else if (mealName === "Dinner") icon = "🍛";
+                    const icon = MEAL_ICONS[mealName] ?? "🍽";
 
                     return (
 
                         <div
                             key={mealName}
-                            className="bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300"
+                            className="rounded-3xl shadow-sm overflow-hidden transition duration-300 hover:shadow-md"
+                            style={{ backgroundColor: "#FFFFFF", border: "1px solid #E4E9E1" }}
                         >
 
                             {/* Header */}
 
-                            <div className="bg-gradient-to-r from-green-600 to-emerald-600 px-6 py-5">
+                            <div
 
-                                <h3 className="text-2xl font-bold text-white">
+                                className="px-5 sm:px-6 py-4 sm:py-5"
+
+                                style={{ backgroundColor: "#16423C" }}
+
+                            >
+
+                                <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
 
                                     {icon} {mealName}
 
@@ -354,7 +460,7 @@ const Diet = () => {
 
                             {/* Body */}
 
-                            <div className="p-6">
+                            <div className="p-5 sm:p-6">
 
                                 {
 
@@ -362,7 +468,7 @@ const Diet = () => {
 
                                         ? (
 
-                                            <ul className="space-y-4">
+                                            <ul className="space-y-3 sm:space-y-4">
 
                                                 {
 
@@ -373,13 +479,19 @@ const Diet = () => {
                                                             className="flex items-start gap-3"
                                                         >
 
-                                                            <span className="text-green-600 font-bold">
+                                                            <span
 
-                                                                ✔
+                                                                className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold"
+
+                                                                style={{ backgroundColor: "#B4E24B", color: "#16423C" }}
+
+                                                            >
+
+                                                                ✓
 
                                                             </span>
 
-                                                            <span className="text-gray-700 leading-7">
+                                                            <span className="text-sm sm:text-base leading-relaxed" style={{ color: "#1B221F" }}>
 
                                                                 {food}
 
@@ -397,7 +509,7 @@ const Diet = () => {
 
                                         : (
 
-                                            <div className="text-gray-700 leading-7">
+                                            <div className="text-sm sm:text-base leading-relaxed" style={{ color: "#1B221F" }}>
 
                                                 {String(foods)}
 

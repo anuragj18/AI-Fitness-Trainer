@@ -71,25 +71,34 @@ function Trusted() {
 
             }}
 
-            className="py-20 bg-white"
+            className="py-20 font-body"
+            style={{ backgroundColor: "#FFFFFF" }}
 
         >
 
+            {/* Font import — move to index.html for production */}
+
+            <style>{`
+                @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+                .font-display { font-family: 'Space Grotesk', sans-serif; }
+                .font-body { font-family: 'Inter', sans-serif; }
+            `}</style>
+
             <div className="max-w-7xl mx-auto px-6">
 
-                <h2 className="text-4xl font-bold text-center">
+                <h2 className="font-display text-3xl sm:text-4xl font-bold text-center" style={{ color: "#16423C" }}>
 
                     Built Using Modern Technologies
 
                 </h2>
 
-                <p className="text-gray-500 text-center mt-4">
+                <p className="text-center mt-4 text-sm sm:text-base" style={{ color: "#6B7A73" }}>
 
                     Powered by industry-leading technologies.
 
                 </p>
 
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-14">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-8 mt-14">
 
                     {
 
@@ -117,17 +126,18 @@ function Trusted() {
 
                                     }}
 
-                                    className="bg-gray-50 rounded-2xl p-8 shadow-lg text-center hover:shadow-2xl"
+                                    className="rounded-2xl p-6 sm:p-8 shadow-sm text-center transition-shadow hover:shadow-lg"
+                                    style={{ backgroundColor: "#F4F7F2", border: "1px solid #E4E9E1" }}
 
                                 >
 
                                     <Icon
 
-                                        className={`mx-auto text-6xl ${tech.color}`}
+                                        className={`mx-auto text-5xl sm:text-6xl ${tech.color}`}
 
                                     />
 
-                                    <h3 className="mt-6 text-xl font-semibold">
+                                    <h3 className="font-display mt-6 text-lg sm:text-xl font-semibold" style={{ color: "#16423C" }}>
 
                                         {tech.name}
 

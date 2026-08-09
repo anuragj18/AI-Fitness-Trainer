@@ -1,6 +1,16 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import {
+    Dumbbell,
+    Salad,
+    Bot,
+    TrendingUp,
+    History,
+    Sparkles,
+    Activity,
+    ArrowRight
+} from "lucide-react";
 
 const Dashboard = () => {
 
@@ -58,29 +68,76 @@ const Dashboard = () => {
 
     };
 
+    const statCards = [
+        { label: "Workouts", value: stats.workoutCount, icon: Dumbbell },
+        { label: "Diet Plans", value: stats.dietCount, icon: Salad },
+        { label: "AI Chats", value: stats.chatCount, icon: Bot },
+        { label: "BMI", value: stats.bmi || "-", icon: TrendingUp }
+    ];
+
+    const quickActions = [
+        { to: "/workout", label: "Workout Generator", icon: Dumbbell },
+        { to: "/diet", label: "Diet Planner", icon: Salad },
+        { to: "/chatbot", label: "AI Coach", icon: Bot },
+        { to: "/progress", label: "Progress Tracker", icon: TrendingUp },
+        { to: "/history", label: "Workout History", icon: History },
+        { to: "/diet/history", label: "Diet History", icon: History }
+    ];
+
     return (
 
-        <div className="min-h-screen bg-gray-100">
+        <div
+            className="min-h-screen"
+            style={{ backgroundColor: "#F4F7F2" }}
+        >
 
-            <div className="max-w-7xl mx-auto px-6 py-10">
+            {/* Font import — move to index.html for production */}
+
+            <style>{`
+                @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+                .font-display { font-family: 'Space Grotesk', sans-serif; }
+                .font-body { font-family: 'Inter', sans-serif; }
+            `}</style>
+
+            <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-10 font-body">
 
                 {/* Welcome */}
 
-                <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl shadow-lg p-8">
+                <div
 
-                    <h1 className="text-4xl font-bold">
+                    className="rounded-3xl shadow-sm p-6 sm:p-8 text-white relative overflow-hidden"
 
-                        👋 Welcome Back
+                    style={{ backgroundColor: "#16423C" }}
 
-                    </h1>
+                >
 
-                    <p className="mt-3">
+                    <div
+
+                        className="absolute -right-8 -top-8 w-40 h-40 rounded-full opacity-10"
+
+                        style={{ backgroundColor: "#B4E24B" }}
+
+                    />
+
+                    <div className="relative flex items-center gap-2">
+
+                        <Activity size={22} />
+
+                        <h1 className="font-display text-2xl sm:text-4xl font-bold">
+
+                            Welcome Back
+
+                        </h1>
+
+                    </div>
+
+                    <p className="mt-3 text-sm sm:text-base opacity-90 relative">
 
                         {email}
 
                     </p>
 
-                    <p className="mt-2 opacity-90">
+                    <p className="mt-1 text-sm sm:text-base relative" style={{ color: "#B4E24B" }}>
 
                         Stay consistent. Every workout counts!
 
@@ -90,155 +147,136 @@ const Dashboard = () => {
 
                 {/* Statistics */}
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 mt-6 sm:mt-10">
 
-                    <div className="bg-white rounded-xl shadow-lg p-6">
+                    {
 
-                        <h2 className="text-gray-500">
+                        statCards.map(({ label, value, icon: Icon }) => (
 
-                            🏋 Workouts
+                            <div
 
-                        </h2>
+                                key={label}
 
-                        <p className="text-4xl font-bold mt-3">
+                                className="rounded-2xl shadow-sm p-4 sm:p-6"
 
-                            {stats.workoutCount}
+                                style={{ backgroundColor: "#FFFFFF", border: "1px solid #E4E9E1" }}
 
-                        </p>
+                            >
 
-                    </div>
+                                <div
 
-                    <div className="bg-white rounded-xl shadow-lg p-6">
+                                    className="w-9 h-9 rounded-xl flex items-center justify-center mb-3"
 
-                        <h2 className="text-gray-500">
+                                    style={{ backgroundColor: "#EFF4EC" }}
 
-                            🥗 Diet Plans
+                                >
 
-                        </h2>
+                                    <Icon size={18} style={{ color: "#16423C" }} />
 
-                        <p className="text-4xl font-bold mt-3">
+                                </div>
 
-                            {stats.dietCount}
+                                <h2 className="text-xs sm:text-sm" style={{ color: "#6B7A73" }}>
 
-                        </p>
+                                    {label}
 
-                    </div>
+                                </h2>
 
-                    <div className="bg-white rounded-xl shadow-lg p-6">
+                                <p
 
-                        <h2 className="text-gray-500">
+                                    className="font-display text-2xl sm:text-4xl font-bold mt-1"
 
-                            🤖 AI Chats
+                                    style={{ color: "#16423C" }}
 
-                        </h2>
+                                >
 
-                        <p className="text-4xl font-bold mt-3">
+                                    {value}
 
-                            {stats.chatCount}
+                                </p>
 
-                        </p>
+                            </div>
 
-                    </div>
+                        ))
 
-                    <div className="bg-white rounded-xl shadow-lg p-6">
-
-                        <h2 className="text-gray-500">
-
-                            📈 BMI
-
-                        </h2>
-
-                        <p className="text-4xl font-bold mt-3">
-
-                            {stats.bmi || "-"}
-
-                        </p>
-
-                    </div>
+                    }
 
                 </div>
 
                 {/* Quick Actions */}
 
-                <h2 className="text-3xl font-bold mt-12 mb-6">
+                <div className="flex items-center gap-2 mt-10 sm:mt-12 mb-4 sm:mb-6">
 
-                    🚀 Quick Actions
+                    <Sparkles size={22} style={{ color: "#16423C" }} />
 
-                </h2>
+                    <h2
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        className="font-display text-xl sm:text-3xl font-bold"
 
-                    <Link
-                        to="/workout"
-                        className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition hover:-translate-y-1"
+                        style={{ color: "#16423C" }}
+
                     >
-                        <h2 className="text-2xl font-bold">
 
-                            🏋 Workout Generator
+                        Quick Actions
 
-                        </h2>
+                    </h2>
 
-                    </Link>
+                </div>
 
-                    <Link
-                        to="/diet"
-                        className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition hover:-translate-y-1"
-                    >
-                        <h2 className="text-2xl font-bold">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
 
-                            🥗 Diet Planner
+                    {
 
-                        </h2>
+                        quickActions.map(({ to, label, icon: Icon }) => (
 
-                    </Link>
+                            <Link
+                                key={to}
+                                to={to}
+                                className="group flex items-center justify-between rounded-2xl shadow-sm p-5 sm:p-6 transition hover:-translate-y-0.5 hover:shadow-md"
+                                style={{ backgroundColor: "#FFFFFF", border: "1px solid #E4E9E1" }}
+                            >
 
-                    <Link
-                        to="/chatbot"
-                        className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition hover:-translate-y-1"
-                    >
-                        <h2 className="text-2xl font-bold">
+                                <div className="flex items-center gap-3 min-w-0">
 
-                            🤖 AI Coach
+                                    <div
 
-                        </h2>
+                                        className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
 
-                    </Link>
+                                        style={{ backgroundColor: "#EFF4EC" }}
 
-                    <Link
-                        to="/progress"
-                        className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition hover:-translate-y-1"
-                    >
-                        <h2 className="text-2xl font-bold">
+                                    >
 
-                            📈 Progress Tracker
+                                        <Icon size={20} style={{ color: "#16423C" }} />
 
-                        </h2>
+                                    </div>
 
-                    </Link>
+                                    <h3
 
-                    <Link
-                        to="/history"
-                        className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition hover:-translate-y-1"
-                    >
-                        <h2 className="text-2xl font-bold">
+                                        className="text-base sm:text-xl font-bold truncate"
 
-                            📜 Workout History
+                                        style={{ color: "#16423C" }}
 
-                        </h2>
+                                    >
 
-                    </Link>
+                                        {label}
 
-                    <Link
-                        to="/diet/history"
-                        className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition hover:-translate-y-1"
-                    >
-                        <h2 className="text-2xl font-bold">
+                                    </h3>
 
-                            🥗 Diet History
+                                </div>
 
-                        </h2>
+                                <ArrowRight
 
-                    </Link>
+                                    size={18}
+
+                                    className="shrink-0 transition group-hover:translate-x-1"
+
+                                    style={{ color: "#6B7A73" }}
+
+                                />
+
+                            </Link>
+
+                        ))
+
+                    }
 
                 </div>
 

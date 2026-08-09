@@ -1,6 +1,16 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useParams, useNavigate } from "react-router-dom";
+import { ArrowLeft, UtensilsCrossed, Loader2 } from "lucide-react";
+
+const MEAL_ICONS = {
+    Breakfast: "🍳",
+    Lunch: "🍛",
+    Snack: "🍎",
+    Dinner: "🌙"
+};
+
+const MEAL_ORDER = ["Breakfast", "Lunch", "Snack", "Dinner"];
 
 const DietDetails = () => {
 
@@ -47,9 +57,18 @@ const DietDetails = () => {
 
         return (
 
-            <div className="text-center mt-10 text-2xl">
+            <div
+                className="min-h-screen flex items-center justify-center"
+                style={{ backgroundColor: "#F4F7F2" }}
+            >
 
-                Loading Diet...
+                <div className="flex items-center gap-3 text-lg sm:text-xl" style={{ color: "#16423C" }}>
+
+                    <Loader2 className="animate-spin" size={22} />
+
+                    Loading Diet...
+
+                </div>
 
             </div>
 
@@ -61,91 +80,152 @@ const DietDetails = () => {
 
     return (
 
-        <div className="max-w-6xl mx-auto p-8">
+        <div
+            className="min-h-screen py-6 sm:py-10"
+            style={{ backgroundColor: "#F4F7F2" }}
+        >
 
-            <button
-                onClick={() => navigate(-1)}
-                className="bg-gray-700 text-white px-5 py-2 rounded-lg mb-8"
-            >
-                ← Back
-            </button>
+            {/* Font import — move to index.html for production */}
 
-            <h1 className="text-4xl font-bold mb-8">
-                🥗 AI Diet Plan
-            </h1>
+            <style>{`
+                @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+                .font-display { font-family: 'Space Grotesk', sans-serif; }
+                .font-body { font-family: 'Inter', sans-serif; }
+            `}</style>
 
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="max-w-6xl mx-auto px-3 sm:px-8 font-body">
 
-                <div className="bg-white rounded-xl shadow-lg p-6">
-                    <h2 className="text-2xl font-bold mb-4">
-                        🍳 Breakfast
-                    </h2>
+                <button
+                    onClick={() => navigate(-1)}
+                    className="flex items-center gap-2 text-white px-4 sm:px-5 py-2 rounded-lg mb-6 sm:mb-8 text-sm sm:text-base font-medium transition hover:opacity-90"
+                    style={{ backgroundColor: "#16423C" }}
+                >
+                    <ArrowLeft size={16} />
+                    Back
+                </button>
 
-                    <ul className="list-disc ml-6">
+                <div className="flex items-center gap-3 mb-6 sm:mb-8">
 
-                        {plan.Breakfast?.map((item, index) => (
+                    <div
 
-                            <li key={index}>
-                                {item}
-                            </li>
+                        className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center shrink-0"
 
-                        ))}
+                        style={{ backgroundColor: "#16423C" }}
 
-                    </ul>
+                    >
+
+                        <UtensilsCrossed className="text-white" size={22} />
+
+                    </div>
+
+                    <h1
+
+                        className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold"
+
+                        style={{ color: "#16423C" }}
+
+                    >
+
+                        AI Diet Plan
+
+                    </h1>
+
                 </div>
 
-                <div className="bg-white rounded-xl shadow-lg p-6">
-                    <h2 className="text-2xl font-bold mb-4">
-                        🍛 Lunch
-                    </h2>
+                <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
 
-                    <ul className="list-disc ml-6">
+                    {
 
-                        {plan.Lunch?.map((item, index) => (
+                        MEAL_ORDER.map((mealName) => (
 
-                            <li key={index}>
-                                {item}
-                            </li>
+                            <div
+                                key={mealName}
+                                className="rounded-2xl shadow-sm overflow-hidden"
+                                style={{ backgroundColor: "#FFFFFF", border: "1px solid #E4E9E1" }}
+                            >
 
-                        ))}
+                                <div
 
-                    </ul>
-                </div>
+                                    className="px-5 sm:px-6 py-4"
 
-                <div className="bg-white rounded-xl shadow-lg p-6">
-                    <h2 className="text-2xl font-bold mb-4">
-                        🍎 Snack
-                    </h2>
+                                    style={{ backgroundColor: "#16423C" }}
 
-                    <ul className="list-disc ml-6">
+                                >
 
-                        {plan.Snack?.map((item, index) => (
+                                    <h2 className="font-display text-lg sm:text-2xl font-bold text-white">
 
-                            <li key={index}>
-                                {item}
-                            </li>
+                                        {MEAL_ICONS[mealName]} {mealName}
 
-                        ))}
+                                    </h2>
 
-                    </ul>
-                </div>
+                                </div>
 
-                <div className="bg-white rounded-xl shadow-lg p-6">
-                    <h2 className="text-2xl font-bold mb-4">
-                        🌙 Dinner
-                    </h2>
+                                <div className="p-5 sm:p-6">
 
-                    <ul className="list-disc ml-6">
+                                    {
 
-                        {plan.Dinner?.map((item, index) => (
+                                        plan[mealName]?.length ? (
 
-                            <li key={index}>
-                                {item}
-                            </li>
+                                            <ul className="space-y-3">
 
-                        ))}
+                                                {
 
-                    </ul>
+                                                    plan[mealName].map((item, index) => (
+
+                                                        <li
+
+                                                            key={index}
+
+                                                            className="flex items-start gap-3"
+
+                                                        >
+
+                                                            <span
+
+                                                                className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold"
+
+                                                                style={{ backgroundColor: "#B4E24B", color: "#16423C" }}
+
+                                                            >
+
+                                                                ✓
+
+                                                            </span>
+
+                                                            <span className="text-sm sm:text-base leading-relaxed" style={{ color: "#1B221F" }}>
+
+                                                                {item}
+
+                                                            </span>
+
+                                                        </li>
+
+                                                    ))
+
+                                                }
+
+                                            </ul>
+
+                                        ) : (
+
+                                            <p className="text-sm" style={{ color: "#6B7A73" }}>
+
+                                                No items listed for this meal.
+
+                                            </p>
+
+                                        )
+
+                                    }
+
+                                </div>
+
+                            </div>
+
+                        ))
+
+                    }
+
                 </div>
 
             </div>

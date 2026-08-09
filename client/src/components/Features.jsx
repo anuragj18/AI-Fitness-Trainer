@@ -12,32 +12,28 @@ const features = [
         title: "AI Workout Generator",
         description:
             "Generate personalized workout plans based on your fitness goal, experience, and schedule.",
-        icon: Dumbbell,
-        color: "from-blue-500 to-blue-700"
+        icon: Dumbbell
     },
 
     {
         title: "AI Diet Planner",
         description:
             "Receive AI-powered meal plans with calories and nutrition tailored to your body.",
-        icon: Utensils,
-        color: "from-green-500 to-emerald-600"
+        icon: Utensils
     },
 
     {
         title: "AI Fitness Coach",
         description:
             "Ask fitness questions and receive instant AI-powered guidance anytime.",
-        icon: Bot,
-        color: "from-purple-500 to-indigo-600"
+        icon: Bot
     },
 
     {
         title: "Progress Tracker",
         description:
             "Track weight, BMI, workouts, and visualize your progress with charts.",
-        icon: BarChart3,
-        color: "from-orange-500 to-red-500"
+        icon: BarChart3
     }
 
 ];
@@ -48,7 +44,8 @@ function Features() {
 
         <motion.section
 
-            className="py-24 bg-gradient-to-b from-gray-50 to-white"
+            className="py-24 font-body"
+            style={{ background: "linear-gradient(to bottom, #F4F7F2, #FFFFFF)" }}
 
             initial={{ opacity: 0 }}
 
@@ -60,25 +57,36 @@ function Features() {
 
         >
 
+            {/* Font import — move to index.html for production */}
+
+            <style>{`
+                @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+                .font-display { font-family: 'Space Grotesk', sans-serif; }
+                .font-body { font-family: 'Inter', sans-serif; }
+            `}</style>
+
             <div className="max-w-7xl mx-auto px-6">
 
                 {/* Heading */}
 
                 <div className="text-center">
 
-                    <span className="bg-blue-100 text-blue-700 px-4 py-2 rounded-full font-medium">
+                    <span
+                        className="px-4 py-2 rounded-full font-medium text-sm sm:text-base"
+                        style={{ backgroundColor: "#EFF4EC", color: "#16423C" }}
+                    >
 
                         Features
 
                     </span>
 
-                    <h2 className="mt-6 text-4xl md:text-5xl font-bold text-gray-900">
+                    <h2 className="font-display mt-6 text-3xl sm:text-4xl md:text-5xl font-bold" style={{ color: "#16423C" }}>
 
                         Everything You Need To Stay Fit
 
                     </h2>
 
-                    <p className="mt-5 text-lg text-gray-600 max-w-2xl mx-auto">
+                    <p className="mt-5 text-base sm:text-lg max-w-2xl mx-auto" style={{ color: "#6B7A73" }}>
 
                         AI-powered tools designed to make your fitness journey
                         smarter, easier, and more personalized.
@@ -89,7 +97,7 @@ function Features() {
 
                 {/* Cards */}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-20">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mt-16 sm:mt-20">
 
                     {
 
@@ -127,14 +135,14 @@ function Features() {
                                         scale: 1.03
                                     }}
 
-                                    className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition"
+                                    className="rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl transition"
+                                    style={{ backgroundColor: "#FFFFFF", border: "1px solid #E4E9E1" }}
 
                                 >
 
                                     <div
-
-                                        className={`w-16 h-16 rounded-2xl bg-gradient-to-r ${feature.color} flex items-center justify-center shadow-lg`}
-
+                                        className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-md"
+                                        style={{ backgroundColor: "#16423C" }}
                                     >
 
                                         <Icon
@@ -147,13 +155,13 @@ function Features() {
 
                                     </div>
 
-                                    <h3 className="mt-8 text-2xl font-bold">
+                                    <h3 className="font-display mt-8 text-xl sm:text-2xl font-bold" style={{ color: "#16423C" }}>
 
                                         {feature.title}
 
                                     </h3>
 
-                                    <p className="mt-4 text-gray-600 leading-7">
+                                    <p className="mt-4 text-sm sm:text-base leading-7" style={{ color: "#6B7A73" }}>
 
                                         {feature.description}
 

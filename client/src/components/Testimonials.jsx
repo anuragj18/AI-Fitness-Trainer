@@ -1,172 +1,188 @@
 import { motion } from "framer-motion";
-import { UserPlus, Sparkles, TrendingUp } from "lucide-react";
+import { Quote, FlaskConical } from "lucide-react";
 
-const steps = [
+// NOTE: These are illustrative example quotes for design/demo purposes only —
+// not real user feedback. Replace with genuine testimonials once available,
+// and remove the "Demo Content" badge below at that point.
+const testimonials = [
     {
-        title: "Create Your Account",
-        description:
-            "Sign up securely and complete your fitness profile with your goals and preferences.",
-        icon: UserPlus
+        name: "Alex R.",
+        role: "Example user",
+        quote:
+            "The AI workout plan adjusted perfectly to my schedule — three sessions a week was all I could commit to, and it worked with that instead of against it."
     },
     {
-        title: "Generate Your AI Plan",
-        description:
-            "Receive personalized workout and diet plans powered by AI within seconds.",
-        icon: Sparkles
+        name: "Priya S.",
+        role: "Example user",
+        quote:
+            "I liked being able to ask the AI coach quick questions instead of digging through generic articles. Fast, specific answers."
     },
     {
-        title: "Track Your Progress",
-        description:
-            "Monitor your weight, BMI, workouts, and stay motivated throughout your journey.",
-        icon: TrendingUp
+        name: "Marcus T.",
+        role: "Example user",
+        quote:
+            "The diet planner actually accounted for my preference of being vegetarian, not just filtered it out afterward. Small thing, but it mattered."
     }
 ];
 
-function HowItWorks() {
+function Testimonials() {
 
     return (
 
-        <section className="py-24 bg-white">
+        <motion.section
+
+            className="py-24 font-body relative"
+            style={{ backgroundColor: "#FFFFFF" }}
+
+            initial={{ opacity: 0 }}
+
+            whileInView={{ opacity: 1 }}
+
+            viewport={{ once: true }}
+
+            transition={{ duration: 0.8 }}
+
+        >
+
+            {/* Font import — move to index.html for production */}
+
+            <style>{`
+                @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+                .font-display { font-family: 'Space Grotesk', sans-serif; }
+                .font-body { font-family: 'Inter', sans-serif; }
+            `}</style>
 
             <div className="max-w-7xl mx-auto px-6">
 
                 {/* Heading */}
 
-                <motion.div
+                <div className="text-center">
 
-                    initial={{ opacity: 0, y: 40 }}
+                    <div
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full font-medium text-sm sm:text-base mb-4"
+                        style={{ backgroundColor: "#FFF8E8", color: "#8A6D1D", border: "1px solid #F3E4B8" }}
+                    >
 
-                    whileInView={{ opacity: 1, y: 0 }}
+                        <FlaskConical size={15} />
 
-                    viewport={{ once: true }}
+                        Demo Content — illustrative examples, not real reviews
 
-                    transition={{ duration: 0.7 }}
+                    </div>
 
-                    className="text-center"
+                    <span
+                        className="block px-4 py-2 rounded-full font-medium text-sm sm:text-base w-fit mx-auto"
+                        style={{ backgroundColor: "#EFF4EC", color: "#16423C" }}
+                    >
 
-                >
-
-                    <span className="bg-blue-100 text-blue-700 px-4 py-2 rounded-full font-medium">
-
-                        Simple Process
+                        Testimonials
 
                     </span>
 
-                    <h2 className="mt-6 text-4xl md:text-5xl font-bold text-gray-900">
+                    <h2 className="font-display mt-6 text-3xl sm:text-4xl md:text-5xl font-bold" style={{ color: "#16423C" }}>
 
-                        How It Works
+                        What Users Might Say
 
                     </h2>
 
-                    <p className="mt-5 text-lg text-gray-600 max-w-2xl mx-auto">
+                    <p className="mt-5 text-base sm:text-lg max-w-2xl mx-auto" style={{ color: "#6B7A73" }}>
 
-                        Start your AI-powered fitness journey in three easy steps.
+                        Example feedback showing what this section will look like
+                        once real testimonials are collected.
 
                     </p>
 
-                </motion.div>
+                </div>
 
-                {/* Timeline */}
+                {/* Cards */}
 
-                <div className="relative mt-20">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mt-16 sm:mt-20">
 
-                    {/* Desktop Timeline Line */}
+                    {
 
-                    <div className="hidden md:block absolute top-10 left-0 w-full h-1 bg-blue-100"></div>
+                        testimonials.map((t, index) => (
 
-                    <div className="grid md:grid-cols-3 gap-10">
+                            <motion.div
 
-                        {
+                                key={t.name}
 
-                            steps.map((step, index) => {
+                                initial={{
+                                    opacity: 0,
+                                    y: 50
+                                }}
 
-                                const Icon = step.icon;
+                                whileInView={{
+                                    opacity: 1,
+                                    y: 0
+                                }}
 
-                                return (
+                                viewport={{
+                                    once: true
+                                }}
 
-                                    <motion.div
+                                transition={{
+                                    duration: 0.6,
+                                    delay: index * 0.15
+                                }}
 
-                                        key={step.title}
+                                className="rounded-3xl p-6 sm:p-8 shadow-sm relative"
+                                style={{ backgroundColor: "#F4F7F2", border: "1px solid #E4E9E1" }}
 
-                                        initial={{
-                                            opacity: 0,
-                                            y: 60
-                                        }}
+                            >
 
-                                        whileInView={{
-                                            opacity: 1,
-                                            y: 0
-                                        }}
+                                <Quote
+                                    size={28}
+                                    style={{ color: "#B4E24B" }}
+                                />
 
-                                        viewport={{
-                                            once: true
-                                        }}
+                                <p className="mt-4 text-sm sm:text-base leading-7" style={{ color: "#1B221F" }}>
 
-                                        transition={{
-                                            duration: 0.6,
-                                            delay: index * 0.2
-                                        }}
+                                    {t.quote}
 
-                                        className="relative text-center"
+                                </p>
 
+                                <div className="mt-6 flex items-center gap-3">
+
+                                    <div
+                                        className="w-10 h-10 rounded-full flex items-center justify-center font-display font-bold text-white"
+                                        style={{ backgroundColor: "#16423C" }}
                                     >
 
-                                        {/* Circle */}
+                                        {t.name.charAt(0)}
 
-                                        <div className="relative z-10 mx-auto w-20 h-20 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 flex items-center justify-center shadow-xl">
+                                    </div>
 
-                                            <Icon
+                                    <div>
 
-                                                className="text-white"
+                                        <p className="font-semibold text-sm sm:text-base" style={{ color: "#16423C" }}>
 
-                                                size={36}
-
-                                            />
-
-                                        </div>
-
-                                        {/* Number */}
-
-                                        <div className="mt-6">
-
-                                            <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blue-600 text-white font-bold">
-
-                                                {index + 1}
-
-                                            </span>
-
-                                        </div>
-
-                                        <h3 className="mt-6 text-2xl font-bold">
-
-                                            {step.title}
-
-                                        </h3>
-
-                                        <p className="mt-4 text-gray-600 leading-7">
-
-                                            {step.description}
+                                            {t.name}
 
                                         </p>
 
-                                    </motion.div>
+                                        <p className="text-xs sm:text-sm" style={{ color: "#6B7A73" }}>
 
-                                );
+                                            {t.role}
 
-                            })
+                                        </p>
 
-                        }
+                                    </div>
 
-                    </div>
+                                </div>
+
+                            </motion.div>
+
+                        ))
+
+                    }
 
                 </div>
 
             </div>
 
-        </section>
+        </motion.section>
 
     );
 
 }
 
-export default HowItWorks;
+export default Testimonials;

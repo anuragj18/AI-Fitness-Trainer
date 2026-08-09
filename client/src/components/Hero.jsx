@@ -1,12 +1,24 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { Sparkles, Bot, Clock, Target } from "lucide-react";
 import heroImage from "../assets/hero.jpg";
 
 function Hero() {
 
     return (
 
-        <section className="bg-gradient-to-br from-blue-50 via-white to-indigo-50 min-h-screen flex items-center overflow-hidden">
+        <section
+            className="min-h-screen flex items-center overflow-hidden font-body"
+            style={{ backgroundColor: "#F4F7F2" }}
+        >
+
+            {/* Font import — move to index.html for production */}
+
+            <style>{`
+                @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+                .font-display { font-family: 'Space Grotesk', sans-serif; }
+                .font-body { font-family: 'Inter', sans-serif; }
+            `}</style>
 
             <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
 
@@ -32,27 +44,40 @@ function Hero() {
 
                     >
 
-                        <span className="inline-flex items-center bg-blue-100 text-blue-700 px-5 py-2 rounded-full text-sm font-semibold">
+                        <span
+                            className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold"
+                            style={{ backgroundColor: "#EFF4EC", color: "#16423C" }}
+                        >
 
-                            🚀 AI Powered Fitness Platform
+                            <Sparkles size={16} />
+
+                            AI Powered Fitness Platform
 
                         </span>
 
-                        <h1 className="mt-8 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-gray-900">
+                        <h1 className="font-display mt-8 text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight" style={{ color: "#16423C" }}>
 
-                            Transform Your
+                            Transform Your{" "}
 
-                            <span className="text-blue-600">
+                            <span
+                                className="relative inline-block"
+                                style={{ color: "#16423C" }}
+                            >
 
-                                {" "}Fitness{" "}
+                                <span
+                                    className="absolute inset-x-0 bottom-1 sm:bottom-2 h-3 sm:h-4 -z-10 rounded"
+                                    style={{ backgroundColor: "#B4E24B", opacity: 0.6 }}
+                                />
+
+                                Fitness
 
                             </span>
 
-                            Journey With AI
+                            {" "}Journey With AI
 
                         </h1>
 
-                        <p className="mt-8 text-lg text-gray-600 leading-8">
+                        <p className="mt-8 text-lg leading-8" style={{ color: "#4A554F" }}>
 
                             Generate personalized workout plans,
 
@@ -76,7 +101,9 @@ function Hero() {
 
                                 to="/signup"
 
-                                className="bg-blue-600 hover:bg-blue-700 text-white text-center px-8 py-4 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+                                className="text-white text-center px-8 py-4 rounded-xl font-semibold shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+
+                                style={{ backgroundColor: "#16423C" }}
 
                             >
 
@@ -88,11 +115,23 @@ function Hero() {
 
                                 to="/login"
 
-                                className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white text-center px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:-translate-y-1"
+                                className="text-center px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:-translate-y-1"
+
+                                style={{ border: "2px solid #16423C", color: "#16423C" }}
+
+                                onMouseEnter={(e) => {
+                                    e.currentTarget.style.backgroundColor = "#16423C";
+                                    e.currentTarget.style.color = "#FFFFFF";
+                                }}
+
+                                onMouseLeave={(e) => {
+                                    e.currentTarget.style.backgroundColor = "transparent";
+                                    e.currentTarget.style.color = "#16423C";
+                                }}
 
                             >
 
-                                Learn More
+                                Log In
 
                             </Link>
 
@@ -100,55 +139,33 @@ function Hero() {
 
                         {/* Statistics */}
 
-                        <div className="grid grid-cols-3 gap-8 mt-14">
+                        <div className="grid grid-cols-3 gap-6 mt-14">
 
-                            <div>
+                            {[
+                                { icon: Bot, value: "AI", label: "Smart Coach" },
+                                { icon: Clock, value: "24/7", label: "Available" },
+                                { icon: Target, value: "100%", label: "Personalized" }
+                            ].map(({ icon: Icon, value, label }) => (
 
-                                <h2 className="text-4xl font-bold text-blue-600">
+                                <div key={label}>
 
-                                    AI
+                                    <Icon size={20} style={{ color: "#16423C" }} />
 
-                                </h2>
+                                    <h2 className="font-display text-3xl sm:text-4xl font-bold mt-2" style={{ color: "#16423C" }}>
 
-                                <p className="text-gray-500 mt-2">
+                                        {value}
 
-                                    Smart Coach
+                                    </h2>
 
-                                </p>
+                                    <p className="mt-1 text-sm sm:text-base" style={{ color: "#6B7A73" }}>
 
-                            </div>
+                                        {label}
 
-                            <div>
+                                    </p>
 
-                                <h2 className="text-4xl font-bold text-blue-600">
+                                </div>
 
-                                    24/7
-
-                                </h2>
-
-                                <p className="text-gray-500 mt-2">
-
-                                    Available
-
-                                </p>
-
-                            </div>
-
-                            <div>
-
-                                <h2 className="text-4xl font-bold text-blue-600">
-
-                                    100%
-
-                                </h2>
-
-                                <p className="text-gray-500 mt-2">
-
-                                    Personalized
-
-                                </p>
-
-                            </div>
+                            ))}
 
                         </div>
 
@@ -158,7 +175,7 @@ function Hero() {
 
                     <motion.div
 
-                        className="flex justify-center"
+                        className="flex justify-center relative"
 
                         initial={{
                             opacity: 0,
@@ -177,6 +194,11 @@ function Hero() {
 
                     >
 
+                        <div
+                            className="absolute -z-10 -right-6 -top-6 w-40 h-40 rounded-full opacity-30 blur-2xl"
+                            style={{ backgroundColor: "#B4E24B" }}
+                        />
+
                         <motion.img
 
                             src={heroImage}
@@ -192,6 +214,8 @@ function Hero() {
                             }}
 
                             className="w-full max-w-xl rounded-3xl shadow-2xl object-cover"
+
+                            style={{ border: "1px solid #E4E9E1" }}
 
                         />
 

@@ -6,12 +6,23 @@ import {
     FaInstagram,
     FaHeart
 } from "react-icons/fa";
+import { Dumbbell } from "lucide-react";
 
 function Footer() {
 
     return (
 
-        <footer className="bg-gray-900 text-white">
+        <footer className="font-body" style={{ backgroundColor: "#0F2C27", color: "#D7E3D4" }}>
+
+            {/* Font import — move to index.html for production */}
+
+            <style>{`
+                @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+                .font-display { font-family: 'Space Grotesk', sans-serif; }
+                .font-body { font-family: 'Inter', sans-serif; }
+                .footer-link:hover { color: #B4E24B; }
+                .footer-social:hover { background-color: #B4E24B; color: #16423C; }
+            `}</style>
 
             <div className="max-w-7xl mx-auto px-6 py-16">
 
@@ -21,19 +32,26 @@ function Footer() {
 
                     <div>
 
-                        <h2 className="text-3xl font-bold">
+                        <div className="flex items-center gap-2">
 
-                            AI
+                            <div
+                                className="w-9 h-9 rounded-lg flex items-center justify-center"
+                                style={{ backgroundColor: "#B4E24B" }}
+                            >
 
-                            <span className="text-blue-500">
+                                <Dumbbell size={18} style={{ color: "#16423C" }} />
 
-                                Fitness
+                            </div>
 
-                            </span>
+                            <h2 className="font-display text-2xl font-bold text-white">
 
-                        </h2>
+                                AI Fitness
 
-                        <p className="text-gray-400 mt-6 leading-7">
+                            </h2>
+
+                        </div>
+
+                        <p className="mt-6 leading-7 text-sm sm:text-base" style={{ color: "#9FB39A" }}>
 
                             AI-powered fitness platform that helps users
                             generate personalized workout plans,
@@ -49,31 +67,31 @@ function Footer() {
 
                     <div>
 
-                        <h3 className="text-xl font-semibold">
+                        <h3 className="font-display text-lg sm:text-xl font-semibold text-white">
 
                             Quick Links
 
                         </h3>
 
-                        <div className="flex flex-col gap-4 mt-6">
+                        <div className="flex flex-col gap-4 mt-6 text-sm sm:text-base">
 
                             <Link
                                 to="/"
-                                className="hover:text-blue-400 transition"
+                                className="footer-link transition"
                             >
                                 Home
                             </Link>
 
                             <Link
                                 to="/login"
-                                className="hover:text-blue-400 transition"
+                                className="footer-link transition"
                             >
                                 Login
                             </Link>
 
                             <Link
                                 to="/signup"
-                                className="hover:text-blue-400 transition"
+                                className="footer-link transition"
                             >
                                 Sign Up
                             </Link>
@@ -86,13 +104,13 @@ function Footer() {
 
                     <div>
 
-                        <h3 className="text-xl font-semibold">
+                        <h3 className="font-display text-lg sm:text-xl font-semibold text-white">
 
                             Features
 
                         </h3>
 
-                        <div className="flex flex-col gap-4 mt-6 text-gray-300">
+                        <div className="flex flex-col gap-4 mt-6 text-sm sm:text-base" style={{ color: "#9FB39A" }}>
 
                             <span>🏋 AI Workout Generator</span>
 
@@ -110,28 +128,29 @@ function Footer() {
 
                     <div>
 
-                        <h3 className="text-xl font-semibold">
+                        <h3 className="font-display text-lg sm:text-xl font-semibold text-white">
 
                             Connect
 
                         </h3>
 
-                        <p className="text-gray-400 mt-6">
+                        <p className="mt-6 text-sm sm:text-base" style={{ color: "#9FB39A" }}>
 
                             Follow us on social media.
 
                         </p>
 
-                        <div className="flex gap-5 mt-8">
+                        <div className="flex gap-4 mt-8">
 
                             <a
                                 href="https://github.com"
                                 target="_blank"
                                 rel="noreferrer"
-                                className="w-12 h-12 rounded-full bg-gray-800 hover:bg-blue-600 flex items-center justify-center transition duration-300"
+                                className="footer-social w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition duration-300"
+                                style={{ backgroundColor: "#1B4B43" }}
                             >
 
-                                <FaGithub size={22} />
+                                <FaGithub size={20} />
 
                             </a>
 
@@ -139,10 +158,11 @@ function Footer() {
                                 href="https://linkedin.com"
                                 target="_blank"
                                 rel="noreferrer"
-                                className="w-12 h-12 rounded-full bg-gray-800 hover:bg-blue-600 flex items-center justify-center transition duration-300"
+                                className="footer-social w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition duration-300"
+                                style={{ backgroundColor: "#1B4B43" }}
                             >
 
-                                <FaLinkedin size={22} />
+                                <FaLinkedin size={20} />
 
                             </a>
 
@@ -150,10 +170,11 @@ function Footer() {
                                 href="https://instagram.com"
                                 target="_blank"
                                 rel="noreferrer"
-                                className="w-12 h-12 rounded-full bg-gray-800 hover:bg-pink-500 flex items-center justify-center transition duration-300"
+                                className="footer-social w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition duration-300"
+                                style={{ backgroundColor: "#1B4B43" }}
                             >
 
-                                <FaInstagram size={22} />
+                                <FaInstagram size={20} />
 
                             </a>
 
@@ -165,22 +186,22 @@ function Footer() {
 
                 {/* Bottom */}
 
-                <div className="border-t border-gray-700 mt-14 pt-8">
+                <div className="mt-14 pt-8" style={{ borderTop: "1px solid #1B4B43" }}>
 
-                    <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm sm:text-base">
 
-                        <p className="text-gray-400">
+                        <p style={{ color: "#9FB39A" }}>
 
                             © 2026 AI Fitness Trainer.
                             All Rights Reserved.
 
                         </p>
 
-                        <p className="flex items-center gap-2 text-gray-400">
+                        <p className="flex items-center gap-2" style={{ color: "#9FB39A" }}>
 
                             Made with
 
-                            <FaHeart className="text-red-500" />
+                            <FaHeart style={{ color: "#B4E24B" }} />
 
                             using React, Node.js & Gemini AI
 

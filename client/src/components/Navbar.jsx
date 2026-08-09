@@ -1,31 +1,58 @@
-import { useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { NavLink, useNavigate, useLocation } from "react-router-dom";
 import { Menu, X, LogOut, Dumbbell } from "lucide-react";
 
 const Navbar = () => {
 
     const navigate = useNavigate();
+    const location = useLocation();
     const [menuOpen, setMenuOpen] = useState(false);
-    const token = localStorage.getItem("token");
+    const [token, setToken] = useState(localStorage.getItem("token"));
+
+    // Re-check auth state on every route change, since Navbar persists
+    // across navigation and won't otherwise notice login/logout.
+    useEffect(() => {
+
+        setToken(localStorage.getItem("token"));
+
+    }, [location]);
+
     const logout = () => {
 
         localStorage.clear();
+        setToken(null);
         navigate("/login");
 
     };
 
-    const navClass = ({ isActive }) =>
+    const navClass = () =>
 
-        `block px-4 py-2 rounded-xl transition-all duration-300 ${isActive
-            ? "bg-blue-600 text-white shadow-md"
-            : "text-gray-700 hover:bg-blue-100 hover:text-blue-700"
-        }`;
+        `block px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300`;
+
+    const navStyle = ({ isActive }) => ({
+
+        backgroundColor: isActive ? "#16423C" : "transparent",
+        color: isActive ? "#FFFFFF" : "#4A554F"
+
+    });
 
     return (
 
-        <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-lg shadow-md border-b">
+        <nav
+            className="sticky top-0 z-50 backdrop-blur-lg shadow-sm border-b font-body"
+            style={{ backgroundColor: "rgba(255,255,255,0.9)", borderColor: "#E4E9E1" }}
+        >
 
-            <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            {/* Font import — move to index.html for production */}
+
+            <style>{`
+                @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+                .font-display { font-family: 'Space Grotesk', sans-serif; }
+                .font-body { font-family: 'Inter', sans-serif; }
+                .nav-link:hover { background-color: #EFF4EC; color: #16423C; }
+            `}</style>
+
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
 
                 {/* Logo */}
 
@@ -34,7 +61,7 @@ const Navbar = () => {
                     onClick={() => navigate(token ? "/dashboard" : "/")}
                 >
 
-                    <div className="bg-blue-600 p-2 rounded-xl">
+                    <div className="p-2 rounded-xl" style={{ backgroundColor: "#16423C" }}>
 
                         <Dumbbell className="text-white" size={24} />
 
@@ -42,13 +69,13 @@ const Navbar = () => {
 
                     <div>
 
-                        <h1 className="text-2xl font-bold text-gray-800">
+                        <h1 className="font-display text-xl sm:text-2xl font-bold" style={{ color: "#16423C" }}>
 
                             AI Fitness
 
                         </h1>
 
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs" style={{ color: "#6B7A73" }}>
 
                             Trainer
 
@@ -60,43 +87,40 @@ const Navbar = () => {
 
                 {/* Desktop Menu */}
 
-                <div className="hidden lg:flex items-center gap-3">
+                <div className="hidden lg:flex items-center gap-2">
 
                     {token ? (
                         <>
-                            <NavLink to="/dashboard" className={navClass}>
+                            <NavLink to="/dashboard" className={`${navClass()} nav-link`} style={navStyle}>
                                 Dashboard
                             </NavLink>
 
-                            <NavLink to="/workout" className={navClass}>
+                            <NavLink to="/workout" className={`${navClass()} nav-link`} style={navStyle}>
                                 Workout
                             </NavLink>
 
-                            <NavLink to="/diet" className={navClass}>
+                            <NavLink to="/diet" className={`${navClass()} nav-link`} style={navStyle}>
                                 Diet
                             </NavLink>
 
-                            <NavLink to="/diet/history" className={navClass}>
-                                Diet History
-                            </NavLink>
-
-                            <NavLink to="/progress" className={navClass}>
+                            <NavLink to="/progress" className={`${navClass()} nav-link`} style={navStyle}>
                                 Progress
                             </NavLink>
 
-                            <NavLink to="/chatbot" className={navClass}>
+                            <NavLink to="/chatbot" className={`${navClass()} nav-link`} style={navStyle}>
                                 AI Coach
                             </NavLink>
 
-                            <NavLink to="/profile" className={navClass}>
+                            <NavLink to="/profile" className={`${navClass()} nav-link`} style={navStyle}>
                                 Profile
                             </NavLink>
 
                             <button
                                 onClick={logout}
-                                className="flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl transition"
+                                className="flex items-center gap-2 text-white px-4 py-2 rounded-xl text-sm font-medium transition hover:opacity-90"
+                                style={{ backgroundColor: "#B3423C" }}
                             >
-                                <LogOut size={18} />
+                                <LogOut size={16} />
                                 Logout
                             </button>
                         </>
@@ -104,14 +128,16 @@ const Navbar = () => {
                         <>
                             <NavLink
                                 to="/login"
-                                className="px-5 py-2 rounded-xl text-blue-600 hover:bg-blue-100 transition"
+                                className="px-5 py-2 rounded-xl text-sm font-medium transition nav-link"
+                                style={{ color: "#16423C" }}
                             >
                                 Login
                             </NavLink>
 
                             <NavLink
                                 to="/signup"
-                                className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white transition"
+                                className="px-5 py-2 rounded-xl text-white text-sm font-medium transition hover:opacity-90"
+                                style={{ backgroundColor: "#16423C" }}
                             >
                                 Sign Up
                             </NavLink>
@@ -125,15 +151,16 @@ const Navbar = () => {
                 <button
                     className="lg:hidden"
                     onClick={() => setMenuOpen(!menuOpen)}
+                    style={{ color: "#16423C" }}
                 >
 
                     {
 
                         menuOpen
 
-                            ? <X size={28} />
+                            ? <X size={26} />
 
-                            : <Menu size={28} />
+                            : <Menu size={26} />
 
                     }
 
@@ -146,14 +173,18 @@ const Navbar = () => {
             {
                 menuOpen && (
 
-                    <div className="lg:hidden px-6 pb-6 space-y-3 bg-white border-t">
+                    <div
+                        className="lg:hidden px-4 sm:px-6 pb-6 space-y-2 border-t font-body"
+                        style={{ backgroundColor: "#FFFFFF", borderColor: "#E4E9E1" }}
+                    >
 
                         {token ? (
 
                             <>
                                 <NavLink
                                     to="/dashboard"
-                                    className={navClass}
+                                    className={`${navClass()} nav-link`}
+                                    style={navStyle}
                                     onClick={() => setMenuOpen(false)}
                                 >
                                     Dashboard
@@ -161,7 +192,8 @@ const Navbar = () => {
 
                                 <NavLink
                                     to="/workout"
-                                    className={navClass}
+                                    className={`${navClass()} nav-link`}
+                                    style={navStyle}
                                     onClick={() => setMenuOpen(false)}
                                 >
                                     Workout
@@ -169,23 +201,18 @@ const Navbar = () => {
 
                                 <NavLink
                                     to="/diet"
-                                    className={navClass}
+                                    className={`${navClass()} nav-link`}
+                                    style={navStyle}
                                     onClick={() => setMenuOpen(false)}
                                 >
                                     Diet
                                 </NavLink>
 
-                                <NavLink
-                                    to="/diet/history"
-                                    className={navClass}
-                                    onClick={() => setMenuOpen(false)}
-                                >
-                                    Diet History
-                                </NavLink>
 
                                 <NavLink
                                     to="/progress"
-                                    className={navClass}
+                                    className={`${navClass()} nav-link`}
+                                    style={navStyle}
                                     onClick={() => setMenuOpen(false)}
                                 >
                                     Progress
@@ -193,7 +220,8 @@ const Navbar = () => {
 
                                 <NavLink
                                     to="/chatbot"
-                                    className={navClass}
+                                    className={`${navClass()} nav-link`}
+                                    style={navStyle}
                                     onClick={() => setMenuOpen(false)}
                                 >
                                     AI Coach
@@ -201,7 +229,8 @@ const Navbar = () => {
 
                                 <NavLink
                                     to="/profile"
-                                    className={navClass}
+                                    className={`${navClass()} nav-link`}
+                                    style={navStyle}
                                     onClick={() => setMenuOpen(false)}
                                 >
                                     Profile
@@ -212,9 +241,10 @@ const Navbar = () => {
                                         setMenuOpen(false);
                                         logout();
                                     }}
-                                    className="w-full flex items-center justify-center gap-2 bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl transition"
+                                    className="w-full flex items-center justify-center gap-2 text-white py-3 rounded-xl text-sm font-medium transition"
+                                    style={{ backgroundColor: "#B3423C" }}
                                 >
-                                    <LogOut size={18} />
+                                    <LogOut size={16} />
                                     Logout
                                 </button>
                             </>
@@ -224,7 +254,8 @@ const Navbar = () => {
                             <>
                                 <NavLink
                                     to="/login"
-                                    className={navClass}
+                                    className={`${navClass()} nav-link`}
+                                    style={navStyle}
                                     onClick={() => setMenuOpen(false)}
                                 >
                                     Login
@@ -232,7 +263,8 @@ const Navbar = () => {
 
                                 <NavLink
                                     to="/signup"
-                                    className={navClass}
+                                    className={`${navClass()} nav-link`}
+                                    style={navStyle}
                                     onClick={() => setMenuOpen(false)}
                                 >
                                     Sign Up

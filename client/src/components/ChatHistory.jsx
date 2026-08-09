@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { MessageSquareOff } from "lucide-react";
 
 const ChatHistory = ({ onSelect }) => {
 
@@ -41,23 +42,23 @@ const ChatHistory = ({ onSelect }) => {
 
     return (
 
-        <div className="w-80 bg-white shadow-lg rounded-xl p-5 h-[700px] overflow-y-auto">
-
-            <h2 className="text-2xl font-bold mb-5">
-
-                💬 Chat History
-
-            </h2>
+        <div className="p-3 max-h-[60vh] lg:max-h-[560px] overflow-y-auto">
 
             {
 
                 history.length === 0 ? (
 
-                    <p className="text-gray-500">
+                    <div className="flex flex-col items-center text-center py-8 px-2">
 
-                        No conversations yet.
+                        <MessageSquareOff size={22} style={{ color: "#9FB39A" }} />
 
-                    </p>
+                        <p className="mt-3 text-sm" style={{ color: "#6B7A73" }}>
+
+                            No conversations yet.
+
+                        </p>
+
+                    </div>
 
                 ) : (
 
@@ -69,17 +70,23 @@ const ChatHistory = ({ onSelect }) => {
 
                             onClick={() => onSelect(chat)}
 
-                            className="cursor-pointer border-b py-3 hover:bg-gray-100"
+                            className="cursor-pointer rounded-xl px-3 py-3 mb-1 transition"
+
+                            style={{ backgroundColor: "transparent" }}
+
+                            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#EFF4EC")}
+
+                            onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "transparent")}
 
                         >
 
-                            <p className="font-semibold truncate">
+                            <p className="text-sm font-semibold truncate" style={{ color: "#1B221F" }}>
 
                                 {chat.question}
 
                             </p>
 
-                            <p className="text-xs text-gray-500">
+                            <p className="text-xs mt-0.5" style={{ color: "#6B7A73" }}>
 
                                 {new Date(
                                     chat.createdAt

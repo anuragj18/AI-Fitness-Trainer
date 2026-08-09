@@ -26,25 +26,42 @@ function CTA() {
                 once: true
             }}
 
-            className="py-24"
+            className="py-24 font-body"
+            style={{ backgroundColor: "#F4F7F2" }}
 
         >
 
+            {/* Font import — move to index.html for production */}
+
+            <style>{`
+                @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+                .font-display { font-family: 'Space Grotesk', sans-serif; }
+                .font-body { font-family: 'Inter', sans-serif; }
+            `}</style>
+
             <div className="max-w-6xl mx-auto px-6">
 
-                <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 rounded-3xl p-10 md:p-16 shadow-2xl">
+                <div
+                    className="rounded-3xl p-10 md:p-16 shadow-2xl relative overflow-hidden"
+                    style={{ background: "linear-gradient(135deg, #16423C 0%, #0F2C27 100%)" }}
+                >
 
-                    <div className="text-center">
+                    <div
+                        className="absolute -left-10 -bottom-10 w-56 h-56 rounded-full opacity-10"
+                        style={{ backgroundColor: "#B4E24B" }}
+                    />
 
-                        <h2 className="text-4xl md:text-5xl font-bold text-white">
+                    <div className="text-center relative">
+
+                        <h2 className="font-display text-4xl md:text-5xl font-bold text-white">
 
                             Start Your Fitness Journey Today
 
                         </h2>
 
-                        <p className="text-blue-100 text-lg mt-6 max-w-3xl mx-auto leading-8">
+                        <p className="text-lg mt-6 max-w-3xl mx-auto leading-8" style={{ color: "#C7DCC4" }}>
 
-                            Join thousands of fitness enthusiasts using AI-powered
+                            Join fitness enthusiasts using AI-powered
                             workout plans, personalized diet recommendations,
                             progress tracking, and an intelligent AI Fitness Coach.
 
@@ -56,7 +73,9 @@ function CTA() {
 
                                 to="/signup"
 
-                                className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 rounded-xl font-semibold flex items-center justify-center gap-2 transition duration-300"
+                                className="px-8 py-4 rounded-xl font-semibold flex items-center justify-center gap-2 transition duration-300 hover:-translate-y-0.5"
+
+                                style={{ backgroundColor: "#B4E24B", color: "#16423C" }}
 
                             >
 
@@ -70,7 +89,19 @@ function CTA() {
 
                                 to="/login"
 
-                                className="border-2 border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4 rounded-xl font-semibold transition duration-300"
+                                className="px-8 py-4 rounded-xl font-semibold text-white transition duration-300 hover:-translate-y-0.5"
+
+                                style={{ border: "2px solid rgba(255,255,255,0.6)" }}
+
+                                onMouseEnter={(e) => {
+                                    e.currentTarget.style.backgroundColor = "#FFFFFF";
+                                    e.currentTarget.style.color = "#16423C";
+                                }}
+
+                                onMouseLeave={(e) => {
+                                    e.currentTarget.style.backgroundColor = "transparent";
+                                    e.currentTarget.style.color = "#FFFFFF";
+                                }}
 
                             >
 
@@ -82,29 +113,29 @@ function CTA() {
 
                         {/* Trust Points */}
 
-                        <div className="grid md:grid-cols-3 gap-6 mt-14 text-white">
+                        <div className="grid md:grid-cols-3 gap-6 mt-14 text-white relative">
 
                             <div className="flex items-center justify-center gap-2">
 
-                                <CheckCircle size={20} />
+                                <CheckCircle size={20} style={{ color: "#B4E24B" }} />
 
-                                <span>Free to Get Started</span>
+                                <span className="text-sm sm:text-base">Free to Get Started</span>
 
                             </div>
 
                             <div className="flex items-center justify-center gap-2">
 
-                                <CheckCircle size={20} />
+                                <CheckCircle size={20} style={{ color: "#B4E24B" }} />
 
-                                <span>AI Powered Recommendations</span>
+                                <span className="text-sm sm:text-base">AI Powered Recommendations</span>
 
                             </div>
 
                             <div className="flex items-center justify-center gap-2">
 
-                                <CheckCircle size={20} />
+                                <CheckCircle size={20} style={{ color: "#B4E24B" }} />
 
-                                <span>Personalized Fitness Plans</span>
+                                <span className="text-sm sm:text-base">Personalized Fitness Plans</span>
 
                             </div>
 

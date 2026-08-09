@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { Activity, Loader2 } from "lucide-react";
 
 const BMIWidget = () => {
 
@@ -39,13 +40,56 @@ const BMIWidget = () => {
 
     };
 
+    const cardHeader = (
+
+        <div className="flex items-center gap-2 mb-5">
+
+            <div
+
+                className="w-9 h-9 rounded-xl flex items-center justify-center"
+
+                style={{ backgroundColor: "#EFF4EC" }}
+
+            >
+
+                <Activity size={18} style={{ color: "#16423C" }} />
+
+            </div>
+
+            <h2
+
+                className="font-display text-lg sm:text-xl font-bold"
+
+                style={{ color: "#16423C" }}
+
+            >
+
+                Body Mass Index
+
+            </h2>
+
+        </div>
+
+    );
+
     if (!bmi) {
 
         return (
 
-            <div className="bg-white rounded-xl shadow-lg p-6">
+            <div
+                className="rounded-2xl shadow-sm p-5 sm:p-6"
+                style={{ backgroundColor: "#FFFFFF", border: "1px solid #E4E9E1" }}
+            >
 
-                Loading BMI...
+                {cardHeader}
+
+                <div className="flex items-center gap-2 py-6 justify-center" style={{ color: "#6B7A73" }}>
+
+                    <Loader2 className="animate-spin" size={18} />
+
+                    Loading BMI...
+
+                </div>
 
             </div>
 
@@ -53,43 +97,52 @@ const BMIWidget = () => {
 
     }
 
-    let statusColor = "text-green-600";
+    let statusColor = "#3E8E5A";
+    let statusBg = "#EAF5EE";
 
     if (bmi.status === "Underweight") {
 
-        statusColor = "text-yellow-500";
+        statusColor = "#8A6D1D";
+        statusBg = "#FFF8E8";
 
     } else if (bmi.status === "Overweight") {
 
-        statusColor = "text-orange-500";
+        statusColor = "#B3703C";
+        statusBg = "#FBF0E5";
 
     } else if (bmi.status === "Obese") {
 
-        statusColor = "text-red-600";
+        statusColor = "#B3423C";
+        statusBg = "#FBEAEA";
 
     }
 
     return (
 
-        <div className="bg-white rounded-xl shadow-lg p-6">
+        <div
+            className="rounded-2xl shadow-sm p-5 sm:p-6"
+            style={{ backgroundColor: "#FFFFFF", border: "1px solid #E4E9E1" }}
+        >
 
-            <h2 className="text-2xl font-bold mb-4">
+            {cardHeader}
 
-                📊 Body Mass Index
-
-            </h2>
-
-            <p className="text-5xl font-bold text-blue-600">
+            <p className="font-display text-4xl sm:text-5xl font-bold" style={{ color: "#16423C" }}>
 
                 {bmi.bmi}
 
             </p>
 
-            <p className={`text-xl mt-4 font-semibold ${statusColor}`}>
+            <span
+
+                className="inline-block mt-4 text-sm sm:text-base font-semibold px-3 py-1.5 rounded-full"
+
+                style={{ backgroundColor: statusBg, color: statusColor }}
+
+            >
 
                 {bmi.status}
 
-            </p>
+            </span>
 
         </div>
 

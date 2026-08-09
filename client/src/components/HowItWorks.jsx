@@ -26,7 +26,15 @@ function HowItWorks() {
 
     return (
 
-        <section className="py-24 bg-white">
+        <section className="py-24 font-body" style={{ backgroundColor: "#FFFFFF" }}>
+
+            {/* Font import — move to index.html for production */}
+
+            <style>{`
+                @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+                .font-display { font-family: 'Space Grotesk', sans-serif; }
+                .font-body { font-family: 'Inter', sans-serif; }
+            `}</style>
 
             <div className="max-w-7xl mx-auto px-6">
 
@@ -46,19 +54,22 @@ function HowItWorks() {
 
                 >
 
-                    <span className="bg-blue-100 text-blue-700 px-4 py-2 rounded-full font-medium">
+                    <span
+                        className="px-4 py-2 rounded-full font-medium text-sm sm:text-base"
+                        style={{ backgroundColor: "#EFF4EC", color: "#16423C" }}
+                    >
 
                         Simple Process
 
                     </span>
 
-                    <h2 className="mt-6 text-4xl md:text-5xl font-bold text-gray-900">
+                    <h2 className="font-display mt-6 text-3xl sm:text-4xl md:text-5xl font-bold" style={{ color: "#16423C" }}>
 
                         How It Works
 
                     </h2>
 
-                    <p className="mt-5 text-lg text-gray-600 max-w-2xl mx-auto">
+                    <p className="mt-5 text-base sm:text-lg max-w-2xl mx-auto" style={{ color: "#6B7A73" }}>
 
                         Start your AI-powered fitness journey in three easy steps.
 
@@ -68,13 +79,16 @@ function HowItWorks() {
 
                 {/* Timeline */}
 
-                <div className="relative mt-20">
+                <div className="relative mt-16 sm:mt-20">
 
                     {/* Desktop Timeline Line */}
 
-                    <div className="hidden md:block absolute top-10 left-0 w-full h-1 bg-blue-100"></div>
+                    <div
+                        className="hidden md:block absolute top-10 left-0 w-full h-1"
+                        style={{ backgroundColor: "#DCE6D7" }}
+                    ></div>
 
-                    <div className="grid md:grid-cols-3 gap-10">
+                    <div className="grid md:grid-cols-3 gap-10 sm:gap-10">
 
                         {
 
@@ -113,7 +127,10 @@ function HowItWorks() {
 
                                         {/* Circle */}
 
-                                        <div className="relative z-10 mx-auto w-20 h-20 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 flex items-center justify-center shadow-xl">
+                                        <div
+                                            className="relative z-10 mx-auto w-20 h-20 rounded-full flex items-center justify-center shadow-xl"
+                                            style={{ backgroundColor: "#16423C" }}
+                                        >
 
                                             <Icon
 
@@ -129,7 +146,10 @@ function HowItWorks() {
 
                                         <div className="mt-6">
 
-                                            <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blue-600 text-white font-bold">
+                                            <span
+                                                className="inline-flex items-center justify-center w-10 h-10 rounded-full font-bold"
+                                                style={{ backgroundColor: "#B4E24B", color: "#16423C" }}
+                                            >
 
                                                 {index + 1}
 
@@ -137,13 +157,13 @@ function HowItWorks() {
 
                                         </div>
 
-                                        <h3 className="mt-6 text-2xl font-bold">
+                                        <h3 className="font-display mt-6 text-xl sm:text-2xl font-bold" style={{ color: "#16423C" }}>
 
                                             {step.title}
 
                                         </h3>
 
-                                        <p className="mt-4 text-gray-600 leading-7">
+                                        <p className="mt-4 text-sm sm:text-base leading-7" style={{ color: "#6B7A73" }}>
 
                                             {step.description}
 
