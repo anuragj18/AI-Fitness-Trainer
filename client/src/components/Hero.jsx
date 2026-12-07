@@ -1,234 +1,114 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Sparkles, Bot, Clock, Target } from "lucide-react";
-import heroImage from "../assets/hero.jpg";
+import { Sparkles, Dumbbell, Apple, LineChart, MessageCircle, Flame, Brain, ArrowRight } from "lucide-react";
+
+const nodes = [
+    { Icon: Dumbbell, cls: "left-[6%] top-[18%]" },
+    { Icon: Apple, cls: "left-[1%] top-[52%]" },
+    { Icon: LineChart, cls: "left-[10%] top-[80%]" },
+    { Icon: MessageCircle, cls: "right-[6%] top-[18%]" },
+    { Icon: Flame, cls: "right-[1%] top-[52%]" },
+    { Icon: Brain, cls: "right-[10%] top-[80%]" }
+];
+
+const stats = [
+    { value: "AI", label: "Smart Coach" },
+    { value: "24/7", label: "Available" },
+    { value: "100%", label: "Personalized" }
+];
 
 function Hero() {
-
     return (
+        <section className="relative overflow-hidden font-body">
+            {/* Overhead theatrical slate-blue spotlight matching AuthKit */}
+            <div
+                className="absolute -top-36 left-1/2 -translate-x-1/2 w-[900px] h-[520px] rounded-full pointer-events-none"
+                style={{
+                    background: "radial-gradient(ellipse at center, rgba(145, 178, 232, 0.22), rgba(74, 102, 160, 0.08) 50%, transparent 72%)",
+                    filter: "blur(36px)"
+                }}
+            />
 
-        <section
-            className="min-h-screen flex items-center overflow-hidden font-body"
-            style={{ backgroundColor: "#F4F7F2" }}
-        >
+            {/* Architectural grid intersection markers */}
+            <div className="hidden lg:block absolute top-14 left-24 text-white/10 text-2xl font-light select-none pointer-events-none">×</div>
+            <div className="hidden lg:block absolute top-14 right-24 text-white/10 text-2xl font-light select-none pointer-events-none">×</div>
 
-            {/* Font import — move to index.html for production */}
+            <div className="relative max-w-6xl mx-auto px-6 pt-20 pb-14 text-center">
+                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+                    <span className="tag-chip">
+                        <Sparkles size={14} className="text-[#8AB4F8]" /> AI Powered Fitness Platform
+                    </span>
 
-            <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap');
-                .font-display { font-family: 'Space Grotesk', sans-serif; }
-                .font-body { font-family: 'Inter', sans-serif; }
-            `}</style>
+                    <h1 className="mt-8 text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.06] heading-gradient">
+                        Train Smarter,<br />Not Harder
+                    </h1>
 
-            <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+                    <p className="mt-6 max-w-2xl mx-auto text-lg leading-8 text-[#98A3B8]">
+                        Personalized workout plans, AI-powered diet recommendations, progress tracking and your own
+                        intelligent fitness coach — all in one platform.
+                    </p>
 
-                <div className="grid lg:grid-cols-2 gap-14 items-center">
-
-                    {/* Left Section */}
-
-                    <motion.div
-
-                        initial={{
-                            opacity: 0,
-                            x: -80
-                        }}
-
-                        animate={{
-                            opacity: 1,
-                            x: 0
-                        }}
-
-                        transition={{
-                            duration: 0.8
-                        }}
-
-                    >
-
-                        <span
-                            className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold"
-                            style={{ backgroundColor: "#EFF4EC", color: "#16423C" }}
+                    <div className="mt-9 flex flex-col sm:flex-row gap-4 justify-center">
+                        <Link
+                            to="/signup"
+                            className="btn-authkit-primary inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-semibold"
                         >
+                            Get started <ArrowRight size={16} />
+                        </Link>
+                        <Link
+                            to="/login"
+                            className="btn-authkit-glass px-7 py-3.5 rounded-full font-semibold"
+                        >
+                            Log in
+                        </Link>
+                    </div>
+                </motion.div>
 
-                            <Sparkles size={16} />
+                {/* AI chip diagram */}
+                <motion.div
+                    className="relative mt-16 h-[320px] hidden md:block"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 1, delay: 0.3 }}
+                >
+                    <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1000 320" preserveAspectRatio="none">
+                        {[
+                            "M 120 70 H 380 L 440 160", "M 40 165 H 440", "M 150 265 H 380 L 440 170",
+                            "M 880 70 H 620 L 560 160", "M 960 165 H 560", "M 850 265 H 620 L 560 170"
+                        ].map((d, i) => (
+                            <path
+                                key={i}
+                                d={d}
+                                fill="none"
+                                stroke="#8AB4F8"
+                                strokeWidth="1.2"
+                                className="trace"
+                                style={{ animationDelay: `${i * 0.4}s` }}
+                            />
+                        ))}
+                    </svg>
 
-                            AI Powered Fitness Platform
-
-                        </span>
-
-                        <h1 className="font-display mt-8 text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight" style={{ color: "#16423C" }}>
-
-                            Transform Your{" "}
-
-                            <span
-                                className="relative inline-block"
-                                style={{ color: "#16423C" }}
-                            >
-
-                                <span
-                                    className="absolute inset-x-0 bottom-1 sm:bottom-2 h-3 sm:h-4 -z-10 rounded"
-                                    style={{ backgroundColor: "#B4E24B", opacity: 0.6 }}
-                                />
-
-                                Fitness
-
-                            </span>
-
-                            {" "}Journey With AI
-
-                        </h1>
-
-                        <p className="mt-8 text-lg leading-8" style={{ color: "#4A554F" }}>
-
-                            Generate personalized workout plans,
-
-                            receive AI-powered diet recommendations,
-
-                            monitor your progress,
-
-                            calculate BMI,
-
-                            and chat with your own intelligent AI Fitness Coach —
-
-                            all in one platform.
-
-                        </p>
-
-                        {/* Buttons */}
-
-                        <div className="mt-10 flex flex-col sm:flex-row gap-5">
-
-                            <Link
-
-                                to="/signup"
-
-                                className="text-white text-center px-8 py-4 rounded-xl font-semibold shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-
-                                style={{ backgroundColor: "#16423C" }}
-
-                            >
-
-                                Get Started
-
-                            </Link>
-
-                            <Link
-
-                                to="/login"
-
-                                className="text-center px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:-translate-y-1"
-
-                                style={{ border: "2px solid #16423C", color: "#16423C" }}
-
-                                onMouseEnter={(e) => {
-                                    e.currentTarget.style.backgroundColor = "#16423C";
-                                    e.currentTarget.style.color = "#FFFFFF";
-                                }}
-
-                                onMouseLeave={(e) => {
-                                    e.currentTarget.style.backgroundColor = "transparent";
-                                    e.currentTarget.style.color = "#16423C";
-                                }}
-
-                            >
-
-                                Log In
-
-                            </Link>
-
+                    {nodes.map(({ Icon, cls }, i) => (
+                        <div key={i} className={`absolute node ${cls}`}>
+                            <Icon size={24} className="text-[#C7D7F0]" />
                         </div>
+                    ))}
 
-                        {/* Statistics */}
+                    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 node node-core">AI</div>
+                </motion.div>
 
-                        <div className="grid grid-cols-3 gap-6 mt-14">
-
-                            {[
-                                { icon: Bot, value: "AI", label: "Smart Coach" },
-                                { icon: Clock, value: "24/7", label: "Available" },
-                                { icon: Target, value: "100%", label: "Personalized" }
-                            ].map(({ icon: Icon, value, label }) => (
-
-                                <div key={label}>
-
-                                    <Icon size={20} style={{ color: "#16423C" }} />
-
-                                    <h2 className="font-display text-3xl sm:text-4xl font-bold mt-2" style={{ color: "#16423C" }}>
-
-                                        {value}
-
-                                    </h2>
-
-                                    <p className="mt-1 text-sm sm:text-base" style={{ color: "#6B7A73" }}>
-
-                                        {label}
-
-                                    </p>
-
-                                </div>
-
-                            ))}
-
+                {/* Stats */}
+                <div className="grid grid-cols-3 gap-6 max-w-3xl mx-auto mt-14">
+                    {stats.map(({ value, label }) => (
+                        <div key={label} className="authkit-card-subtle rounded-2xl py-5 px-3">
+                            <h2 className="stat-number text-4xl sm:text-5xl heading-gradient">{value}</h2>
+                            <p className="stat-label mt-3">{label}</p>
                         </div>
-
-                    </motion.div>
-
-                    {/* Right Section */}
-
-                    <motion.div
-
-                        className="flex justify-center relative"
-
-                        initial={{
-                            opacity: 0,
-                            x: 80
-                        }}
-
-                        animate={{
-                            opacity: 1,
-                            x: 0
-                        }}
-
-                        transition={{
-                            duration: 0.8,
-                            delay: 0.2
-                        }}
-
-                    >
-
-                        <div
-                            className="absolute -z-10 -right-6 -top-6 w-40 h-40 rounded-full opacity-30 blur-2xl"
-                            style={{ backgroundColor: "#B4E24B" }}
-                        />
-
-                        <motion.img
-
-                            src={heroImage}
-
-                            alt="AI Fitness Trainer"
-
-                            whileHover={{
-                                scale: 1.05
-                            }}
-
-                            transition={{
-                                duration: 0.4
-                            }}
-
-                            className="w-full max-w-xl rounded-3xl shadow-2xl object-cover"
-
-                            style={{ border: "1px solid #E4E9E1" }}
-
-                        />
-
-                    </motion.div>
-
+                    ))}
                 </div>
-
             </div>
-
         </section>
-
     );
-
 }
 
 export default Hero;

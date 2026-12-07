@@ -1,1 +1,343 @@
 @import "tailwindcss";
+
+:root {
+  --bg: #06070B;
+  --bg-elevated: #0B0E17;
+  --card: #0E121D;
+  --card-soft: #131826;
+  --accent: #8AB4F8;
+  --accent-strong: #5E8CE0;
+  --accent-soft: #B8D0F8;
+  --text: #EEF2F8;
+  --text-secondary: #98A3B8;
+  --muted: #6C7689;
+  --line: rgba(168, 192, 232, 0.14);
+  --line-strong: rgba(186, 208, 245, 0.26);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 480px at 50% -6%, rgba(145, 178, 232, 0.17), rgba(76, 104, 160, 0.06) 52%, transparent 75%),
+    radial-gradient(700px 420px at 15% 85%, rgba(90, 122, 186, 0.07), transparent 65%),
+    radial-gradient(700px 420px at 85% 90%, rgba(120, 152, 214, 0.06), transparent 65%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    64px 64px,
+    64px 64px;
+  background-attachment: fixed;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Plus Jakarta Sans', 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.font-body {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.stat-number {
+  font-family: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* AuthKit headline silver-ice gradient */
+.heading-gradient {
+  background: linear-gradient(180deg, #FFFFFF 0%, #DDE8FA 55%, #9EB2D1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glass surfaces matching the AuthKit central card */
+.glass,
+.authkit-card {
+  background: linear-gradient(180deg, rgba(22, 27, 41, 0.78) 0%, rgba(11, 14, 23, 0.90) 100%);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.authkit-card-subtle {
+  background: linear-gradient(180deg, rgba(16, 20, 31, 0.72) 0%, rgba(10, 13, 21, 0.86) 100%);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* AuthKit metallic-glass icon tile */
+.authkit-icon-tile {
+  background: linear-gradient(180deg, #1E2536 0%, #0F131E 100%);
+  border: 1px solid rgba(175, 200, 240, 0.22);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* AuthKit primary & secondary buttons */
+.btn-authkit-primary {
+  background: linear-gradient(180deg, #E8F0FC 0%, #C6D7F0 100%);
+  color: #090C14;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 8px 28px rgba(145, 180, 235, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.btn-authkit-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #FFFFFF 0%, #D7E4F7 100%);
+  box-shadow:
+    0 10px 34px rgba(160, 195, 245, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transform: translateY(-1px);
+}
+
+.btn-authkit-glass {
+  background: linear-gradient(180deg, rgba(36, 44, 66, 0.65) 0%, rgba(18, 23, 36, 0.85) 100%);
+  color: #EEF2F8;
+  border: 1px solid rgba(176, 202, 242, 0.24);
+  box-shadow:
+    0 6px 22px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.btn-authkit-glass:hover:not(:disabled) {
+  border-color: rgba(196, 218, 250, 0.45);
+  background: linear-gradient(180deg, rgba(48, 59, 88, 0.75) 0%, rgba(24, 31, 48, 0.9) 100%);
+  box-shadow:
+    0 8px 28px rgba(130, 165, 225, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.btn-authkit-outline {
+  background: rgba(255, 255, 255, 0.03);
+  color: #E2E9F5;
+  border: 1px solid rgba(168, 192, 232, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.btn-authkit-outline:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(186, 208, 245, 0.34);
+  transform: translateY(-1px);
+}
+
+/* Form controls on dark obsidian-slate surfaces */
+input, select, textarea {
+  background: rgba(8, 10, 17, 0.85) !important;
+  color: var(--text) !important;
+  border: 1px solid rgba(168, 192, 232, 0.16) !important;
+  border-radius: 0.75rem;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #636D82;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: rgba(165, 198, 245, 0.55) !important;
+  box-shadow: 0 0 0 3px rgba(138, 180, 248, 0.15) !important;
+}
+
+option {
+  background: #0D111C;
+  color: var(--text);
+}
+
+button, a {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(176, 202, 242, 0.2);
+  background: rgba(20, 26, 40, 0.7);
+  color: #C7D4E8;
+  font-weight: 600;
+  font-size: 0.8rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.stat-label {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--line);
+  background: rgba(15, 19, 30, 0.85);
+  color: var(--text-secondary);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+/* Hero chip diagram */
+.node {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: #C4D2E8;
+  font-weight: 800;
+  font-size: 1.25rem;
+  background: linear-gradient(180deg, #1A2132 0%, #0D111A 100%);
+  border: 1px solid rgba(175, 200, 240, 0.18);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.node-core {
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  font-size: 1.8rem;
+  color: #F4F7FC;
+  background: linear-gradient(180deg, #222B40 0%, #101522 100%);
+  box-shadow:
+    0 0 60px rgba(138, 180, 248, 0.24),
+    0 14px 34px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  border-color: rgba(175, 204, 248, 0.38);
+}
+
+@keyframes pulse-line {
+  0%, 100% { opacity: 0.22; }
+  50% { opacity: 0.9; }
+}
+
+.trace {
+  animation: pulse-line 3s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1D2333;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2B344B;
+}
+
+::selection {
+  background: rgba(138, 180, 248, 0.35);
+  color: #FFFFFF;
+}
+
+.recharts-text, .recharts-legend-item-text {
+  fill: var(--text-secondary) !important;
+  color: var(--text-secondary) !important;
+}
+
+.recharts-cartesian-grid line {
+  stroke: rgba(168, 192, 232, 0.1);
+}
+
+/* AuthKit Toastify Popups */
+:root {
+  --toastify-color-dark: #0E121D;
+  --toastify-text-color-dark: #EEF2F8;
+  --toastify-color-info: #8AB4F8;
+  --toastify-color-success: #6EE7B7;
+  --toastify-color-warning: #FCD34D;
+  --toastify-color-error: #FCA5A5;
+  --toastify-icon-color-info: #8AB4F8;
+  --toastify-icon-color-success: #6EE7B7;
+  --toastify-icon-color-warning: #FCD34D;
+  --toastify-icon-color-error: #FCA5A5;
+  --toastify-color-progress-dark: linear-gradient(90deg, #8AB4F8, #C8DAF6);
+  --toastify-color-progress-info: linear-gradient(90deg, #8AB4F8, #C8DAF6);
+  --toastify-color-progress-success: linear-gradient(90deg, #34D399, #6EE7B7);
+  --toastify-color-progress-warning: linear-gradient(90deg, #F59E0B, #FCD34D);
+  --toastify-color-progress-error: linear-gradient(90deg, #F87171, #FCA5A5);
+  --toastify-font-family: 'Inter', system-ui, sans-serif;
+  --toastify-toast-bd-radius: 16px;
+}
+
+.Toastify__toast {
+  background: linear-gradient(180deg, rgba(22, 27, 41, 0.88) 0%, rgba(11, 14, 23, 0.95) 100%);
+  border: 1px solid rgba(168, 192, 232, 0.2);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: #EEF2F8;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 14px 16px;
+}
+
+.Toastify__toast--success {
+  border-color: rgba(110, 231, 183, 0.28);
+}
+
+.Toastify__toast--error {
+  border-color: rgba(252, 165, 165, 0.28);
+}
+
+.Toastify__toast--warning {
+  border-color: rgba(252, 211, 77, 0.28);
+}
+
+.Toastify__toast--info {
+  border-color: rgba(138, 180, 248, 0.32);
+}
+
+.Toastify__close-button {
+  color: #98A3B8;
+  opacity: 0.8;
+}
+
+.Toastify__close-button:hover {
+  color: #EEF2F8;
+  opacity: 1;
+}
+
+.Toastify__progress-bar--bg {
+  background: rgba(168, 192, 232, 0.12);
+}

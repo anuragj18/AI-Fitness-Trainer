@@ -12,20 +12,19 @@ const Login = () => {
         password: "",
     });
 
-
     const handleChange = (e) => {
         setFormData({
             ...formData,
             [e.target.name]: e.target.value,
         });
     };
-    const [loading, setLoading] = useState(false);
-    const handleSubmit = async (e) => {
 
+    const [loading, setLoading] = useState(false);
+
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
         try {
-
             setLoading(true);
 
             const response = await axios.post(
@@ -45,160 +44,112 @@ const Login = () => {
             setTimeout(() => {
                 navigate("/dashboard");
             }, 1000);
-
         } catch (error) {
-
             toast.error(
                 error.response?.data?.message || "Login Failed!"
             );
-
         } finally {
-
             setLoading(false);
-
         }
-
     };
 
     const inputClass = "w-full rounded-xl pl-11 pr-4 py-3 text-sm sm:text-base outline-none transition";
 
-    const inputStyle = {
-        backgroundColor: "#F4F7F2",
-        border: "1px solid #DCE6D7",
-        color: "#1B221F"
-    };
-
-    const focusHandlers = {
-        onFocus: (e) => (e.target.style.borderColor = "#16423C"),
-        onBlur: (e) => (e.target.style.borderColor = "#DCE6D7")
-    };
-
     return (
-        <div
-            className="min-h-screen flex items-center justify-center px-4"
-            style={{ backgroundColor: "#F4F7F2" }}
-        >
-
-            {/* Font import — move to index.html for production */}
-
-            <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
-                .font-display { font-family: 'Space Grotesk', sans-serif; }
-                .font-body { font-family: 'Inter', sans-serif; }
-            `}</style>
-
+        <div className="min-h-[calc(100vh-70px)] flex items-center justify-center px-4 py-12 relative overflow-hidden font-body">
+            {/* Spotlight glow */}
             <div
-                className="p-6 sm:p-8 rounded-3xl shadow-sm w-full max-w-md font-body"
-                style={{ backgroundColor: "#FFFFFF", border: "1px solid #E4E9E1" }}
-            >
+                className="absolute -top-20 left-1/2 -translate-x-1/2 w-[700px] h-[380px] rounded-full pointer-events-none"
+                style={{
+                    background: "radial-gradient(ellipse at center, rgba(145, 178, 232, 0.2), transparent 70%)",
+                    filter: "blur(36px)"
+                }}
+            />
 
-                <div className="flex flex-col items-center text-center mb-6 sm:mb-8">
+            <div className="authkit-card p-7 sm:p-9 rounded-3xl w-full max-w-md relative">
+                {/* Signature AuthKit corner registration dots */}
+                <span className="absolute top-3.5 left-3.5 w-1 h-1 rounded-full bg-white/35" />
+                <span className="absolute top-3.5 right-3.5 w-1 h-1 rounded-full bg-white/35" />
+                <span className="absolute bottom-3.5 left-3.5 w-1 h-1 rounded-full bg-white/35" />
+                <span className="absolute bottom-3.5 right-3.5 w-1 h-1 rounded-full bg-white/35" />
 
-                    <div
-                        className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4"
-                        style={{ backgroundColor: "#16423C" }}
-                    >
-
-                        <Dumbbell className="text-white" size={26} />
-
+                <div className="flex flex-col items-center text-center mb-7">
+                    <div className="w-12 h-12 rounded-2xl authkit-icon-tile flex items-center justify-center mb-4">
+                        <Dumbbell className="text-[#C8DAF6]" size={22} />
                     </div>
 
-                    <h2
-                        className="font-display text-2xl sm:text-3xl font-bold"
-                        style={{ color: "#16423C" }}
-                    >
-
-                        Welcome Back
-
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold heading-gradient">
+                        Sign in to AI Fitness
                     </h2>
 
-                    <p className="mt-1 text-sm sm:text-base" style={{ color: "#6B7A73" }}>
-
-                        Log in to continue your fitness journey.
-
+                    <p className="mt-1.5 text-sm text-[#98A3B8]">
+                        Welcome back — log in to continue your journey.
                     </p>
-
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
-
-                    <div className="relative">
-
-                        <Mail
-                            size={18}
-                            className="absolute left-3.5 top-1/2 -translate-y-1/2"
-                            style={{ color: "#6B7A73" }}
-                        />
-
-                        <input
-                            type="email"
-                            name="email"
-                            placeholder="Enter Email"
-                            value={formData.email}
-                            onChange={handleChange}
-                            className={inputClass}
-                            style={inputStyle}
-                            {...focusHandlers}
-                            required
-                        />
-
+                    <div>
+                        <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5">
+                            Email address
+                        </label>
+                        <div className="relative">
+                            <Mail
+                                size={17}
+                                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6C7689]"
+                            />
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="Your email address"
+                                value={formData.email}
+                                onChange={handleChange}
+                                className={inputClass}
+                                required
+                            />
+                        </div>
                     </div>
 
-                    <div className="relative">
-
-                        <Lock
-                            size={18}
-                            className="absolute left-3.5 top-1/2 -translate-y-1/2"
-                            style={{ color: "#6B7A73" }}
-                        />
-
-                        <input
-                            type="password"
-                            name="password"
-                            placeholder="Enter Password"
-                            value={formData.password}
-                            onChange={handleChange}
-                            className={inputClass}
-                            style={inputStyle}
-                            {...focusHandlers}
-                            required
-                        />
-
+                    <div>
+                        <label className="block text-xs font-medium text-[#CBD5E1] mb-1.5">
+                            Password
+                        </label>
+                        <div className="relative">
+                            <Lock
+                                size={17}
+                                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6C7689]"
+                            />
+                            <input
+                                type="password"
+                                name="password"
+                                placeholder="Your password"
+                                value={formData.password}
+                                onChange={handleChange}
+                                className={inputClass}
+                                required
+                            />
+                        </div>
                     </div>
 
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full flex items-center justify-center gap-2 text-white py-3 rounded-xl font-semibold transition disabled:opacity-50"
-                        style={{ backgroundColor: "#16423C" }}
+                        className="btn-authkit-glass w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold mt-2 disabled:opacity-50"
                     >
-
-                        {loading ? "Signing In..." : "Login"}
-
-                        {!loading && <ArrowRight size={18} />}
-
+                        {loading ? "Signing In..." : "Continue"}
+                        {!loading && <ArrowRight size={17} />}
                     </button>
-
                 </form>
 
-                <p className="text-center mt-6 text-sm sm:text-base" style={{ color: "#6B7A73" }}>
-
-                    Don't have an account?{" "}
-
+                <p className="text-center mt-6 text-sm text-[#98A3B8]">
+                    Don&apos;t have an account?{" "}
                     <Link
                         to="/signup"
-                        className="font-semibold hover:underline"
-                        style={{ color: "#16423C" }}
+                        className="font-semibold text-[#EEF2F8] hover:text-[#8AB4F8] transition"
                     >
-
-                        Signup
-
+                        Sign up
                     </Link>
-
                 </p>
-
             </div>
-
         </div>
     );
 };

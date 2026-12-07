@@ -9,6 +9,7 @@ const chatRoutes = require("./routes/chatRoutes");
 const progressRoutes = require("./routes/progressRoutes");
 const profileRoutes = require("./routes/profileRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
+const workoutLogRoutes = require("./routes/workoutLogRoutes");
 dotenv.config();
 
 const connectDB = require("./config/db");
@@ -28,6 +29,7 @@ app.use("/api/chat", chatRoutes);
 app.use("/api/progress", progressRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/workout-logs", workoutLogRoutes);
 
 // Test Route
 app.get("/", (req, res) => {

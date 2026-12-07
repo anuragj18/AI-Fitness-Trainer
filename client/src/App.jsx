@@ -10,6 +10,7 @@ import Diet from "./pages/Diet";
 import Chatbot from "./pages/Chatbot";
 import WorkoutHistory from "./pages/WorkoutHistory";
 import WorkoutDetails from "./pages/WorkoutDetails";
+import WorkoutTracker from "./pages/WorkoutTracker";
 import DietHistory from "./pages/DietHistory";
 import DietDetails from "./pages/DietDetails";
 import Progress from "./pages/Progress";
@@ -17,11 +18,14 @@ import Progress from "./pages/Progress";
 
 
 import Navbar from "./components/Navbar";
+import Particles from "./components/Particles";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
     <BrowserRouter>
+      <Particles />
+      <div className="relative z-10">
       <Navbar />
 
       <Routes>
@@ -91,6 +95,14 @@ function App() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/tracker"
+          element={
+            <ProtectedRoute>
+              <WorkoutTracker />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/diet/history" element={<ProtectedRoute><DietHistory /></ProtectedRoute>} />
 
         <Route path="/diet/:id" element={<ProtectedRoute><DietDetails /></ProtectedRoute>} />
@@ -119,7 +131,7 @@ function App() {
           }
         />
       </Routes>
-
+      </div>
     </BrowserRouter>
   );
 }

@@ -10,94 +10,63 @@ import {
 import { LineChart as LineChartIcon } from "lucide-react";
 
 const WeightChart = ({ progress }) => {
-
     const chartData = progress.map((item) => ({
-
         date: new Date(item.createdAt).toLocaleDateString(),
-
         weight: item.weight
-
     }));
 
     if (chartData.length === 0) {
-
         return (
-
             <div className="flex flex-col items-center justify-center text-center py-16">
-
-                <div
-
-                    className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4"
-
-                    style={{ backgroundColor: "#EFF4EC" }}
-
-                >
-
-                    <LineChartIcon size={24} style={{ color: "#16423C" }} />
-
+                <div className="w-14 h-14 rounded-2xl authkit-icon-tile flex items-center justify-center mb-4">
+                    <LineChartIcon size={24} className="text-[#C8DAF6]" />
                 </div>
 
-                <p style={{ color: "#6B7A73" }}>
-
+                <p className="text-[#98A3B8]">
                     Add a progress entry to see your weight trend here.
-
                 </p>
-
             </div>
-
         );
-
     }
 
     return (
-
-        <ResponsiveContainer
-            width="100%"
-            height={350}
-        >
-
-            <LineChart
-                data={chartData}
-            >
-
-                <CartesianGrid strokeDasharray="3 3" stroke="#E4E9E1" />
+        <ResponsiveContainer width="100%" height={350}>
+            <LineChart data={chartData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(168, 192, 232, 0.1)" />
 
                 <XAxis
                     dataKey="date"
-                    tick={{ fill: "#6B7A73", fontSize: 12 }}
-                    stroke="#DCE6D7"
+                    tick={{ fill: "#98A3B8", fontSize: 12 }}
+                    stroke="rgba(168, 192, 232, 0.2)"
                 />
 
                 <YAxis
-                    tick={{ fill: "#6B7A73", fontSize: 12 }}
-                    stroke="#DCE6D7"
+                    tick={{ fill: "#98A3B8", fontSize: 12 }}
+                    stroke="rgba(168, 192, 232, 0.2)"
                 />
 
                 <Tooltip
                     contentStyle={{
-                        backgroundColor: "#FFFFFF",
-                        border: "1px solid #E4E9E1",
+                        backgroundColor: "#0D111C",
+                        border: "1px solid rgba(168, 192, 232, 0.22)",
                         borderRadius: "12px",
-                        fontSize: "13px"
+                        fontSize: "13px",
+                        color: "#EEF2F8"
                     }}
-                    labelStyle={{ color: "#16423C", fontWeight: 600 }}
+                    labelStyle={{ color: "#EEF2F8", fontWeight: 600 }}
                 />
 
                 <Line
                     type="monotone"
                     dataKey="weight"
-                    stroke="#16423C"
+                    stroke="#8AB4F8"
                     strokeWidth={3}
-                    dot={{ fill: "#16423C", r: 4 }}
-                    activeDot={{ fill: "#B4E24B", stroke: "#16423C", strokeWidth: 2, r: 6 }}
+                    dot={{ fill: "#C8DAF6", r: 4 }}
+                    activeDot={{ fill: "#FFFFFF", stroke: "#8AB4F8", strokeWidth: 2, r: 6 }}
                 />
-
             </LineChart>
-
         </ResponsiveContainer>
-
     );
-
 };
 
 export default WeightChart;

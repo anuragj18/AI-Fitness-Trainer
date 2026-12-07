@@ -13,69 +13,50 @@ import {
 } from "lucide-react";
 
 const Dashboard = () => {
-
     const email = localStorage.getItem("email") || "User";
 
     const [stats, setStats] = useState({
-
         workoutCount: 0,
-
+        loggedSessionsCount: 0,
+        totalVolume: 0,
         dietCount: 0,
-
         chatCount: 0,
-
         latestWeight: "-",
-
         bmi: "-"
-
     });
 
     useEffect(() => {
-
         fetchStats();
-
     }, []);
 
     const fetchStats = async () => {
-
         try {
-
             const token = localStorage.getItem("token");
 
             const response = await axios.get(
-
                 `${import.meta.env.VITE_API_URL}/dashboard/stats`,
-
                 {
-
                     headers: {
-
                         Authorization: `Bearer ${token}`
-
                     }
-
                 }
-
             );
 
             setStats(response.data.stats);
-
         } catch (error) {
-
             console.log(error);
-
         }
-
     };
 
     const statCards = [
-        { label: "Workouts", value: stats.workoutCount, icon: Dumbbell },
-        { label: "Diet Plans", value: stats.dietCount, icon: Salad },
-        { label: "AI Chats", value: stats.chatCount, icon: Bot },
-        { label: "BMI", value: stats.bmi || "-", icon: TrendingUp }
+        { label: "AI Plans", value: stats.workoutCount, sub: `${stats.loggedSessionsCount || 0} sessions logged`, icon: Dumbbell },
+        { label: "Diet Plans", value: stats.dietCount, sub: "Personalized meals", icon: Salad },
+        { label: "AI Chats", value: stats.chatCount, sub: "Coach conversations", icon: Bot },
+        { label: "BMI", value: stats.bmi || "-", sub: stats.totalVolume ? `${Number(stats.totalVolume).toLocaleString()} kg lifted` : "Body mass index", icon: TrendingUp }
     ];
 
     const quickActions = [
+        { to: "/tracker", label: "Workout Tracker", icon: Activity },
         { to: "/workout", label: "Workout Generator", icon: Dumbbell },
         { to: "/diet", label: "Diet Planner", icon: Salad },
         { to: "/chatbot", label: "AI Coach", icon: Bot },
@@ -85,207 +66,104 @@ const Dashboard = () => {
     ];
 
     return (
-
-        <div
-            className="min-h-screen"
-            style={{ backgroundColor: "#F4F7F2" }}
-        >
-
-            {/* Font import — move to index.html for production */}
-
-            <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
-                .font-display { font-family: 'Space Grotesk', sans-serif; }
-                .font-body { font-family: 'Inter', sans-serif; }
-            `}</style>
-
+        <div className="min-h-screen">
             <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-10 font-body">
-
-                {/* Welcome */}
-
-                <div
-
-                    className="rounded-3xl shadow-sm p-6 sm:p-8 text-white relative overflow-hidden"
-
-                    style={{ backgroundColor: "#16423C" }}
-
-                >
-
+                {/* Welcome Banner */}
+                <div className="authkit-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
                     <div
-
-                        className="absolute -right-8 -top-8 w-40 h-40 rounded-full opacity-10"
-
-                        style={{ backgroundColor: "#B4E24B" }}
-
+                        className="absolute -right-12 -top-16 w-72 h-72 rounded-full pointer-events-none"
+                        style={{
+                            background: "radial-gradient(circle, rgba(138, 180, 248, 0.2), transparent 68%)",
+                            filter: "blur(24px)"
+                        }}
                     />
 
-                    <div className="relative flex items-center gap-2">
+                    <span className="absolute top-3.5 left-3.5 w-1 h-1 rounded-full bg-white/30" />
+                    <span className="absolute top-3.5 right-3.5 w-1 h-1 rounded-full bg-white/30" />
+                    <span className="absolute bottom-3.5 left-3.5 w-1 h-1 rounded-full bg-white/30" />
+                    <span className="absolute bottom-3.5 right-3.5 w-1 h-1 rounded-full bg-white/30" />
 
-                        <Activity size={22} />
-
-                        <h1 className="font-display text-2xl sm:text-4xl font-bold">
-
+                    <div className="relative flex items-center gap-3">
+                        <div className="w-11 h-11 rounded-xl authkit-icon-tile flex items-center justify-center">
+                            <Activity size={20} className="text-[#C8DAF6]" />
+                        </div>
+                        <h1 className="font-display text-2xl sm:text-4xl font-bold heading-gradient">
                             Welcome Back
-
                         </h1>
-
                     </div>
 
-                    <p className="mt-3 text-sm sm:text-base opacity-90 relative">
-
+                    <p className="mt-3 text-sm sm:text-base text-[#EEF2F8] relative">
                         {email}
-
                     </p>
 
-                    <p className="mt-1 text-sm sm:text-base relative" style={{ color: "#B4E24B" }}>
-
+                    <p className="mt-1 text-sm sm:text-base text-[#8AB4F8] relative">
                         Stay consistent. Every workout counts!
-
                     </p>
-
                 </div>
 
                 {/* Statistics */}
-
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 mt-6 sm:mt-10">
-
-                    {
-
-                        statCards.map(({ label, value, icon: Icon }) => (
-
-                            <div
-
-                                key={label}
-
-                                className="rounded-2xl shadow-sm p-4 sm:p-6"
-
-                                style={{ backgroundColor: "#FFFFFF", border: "1px solid #E4E9E1" }}
-
-                            >
-
-                                <div
-
-                                    className="w-9 h-9 rounded-xl flex items-center justify-center mb-3"
-
-                                    style={{ backgroundColor: "#EFF4EC" }}
-
-                                >
-
-                                    <Icon size={18} style={{ color: "#16423C" }} />
-
-                                </div>
-
-                                <h2 className="text-xs sm:text-sm" style={{ color: "#6B7A73" }}>
-
-                                    {label}
-
-                                </h2>
-
-                                <p
-
-                                    className="font-display text-2xl sm:text-4xl font-bold mt-1"
-
-                                    style={{ color: "#16423C" }}
-
-                                >
-
-                                    {value}
-
-                                </p>
-
+                    {statCards.map(({ label, value, sub, icon: Icon }) => (
+                        <div
+                            key={label}
+                            className="authkit-card-subtle rounded-2xl p-4 sm:p-6 transition hover:border-[rgba(186,208,245,0.3)]"
+                        >
+                            <div className="w-10 h-10 rounded-xl authkit-icon-tile flex items-center justify-center mb-3">
+                                <Icon size={18} className="text-[#C8DAF6]" />
                             </div>
 
-                        ))
+                            <h2 className="text-xs sm:text-sm text-[#98A3B8]">
+                                {label}
+                            </h2>
 
-                    }
+                            <p className="font-display text-2xl sm:text-4xl font-bold mt-1 heading-gradient">
+                                {value}
+                            </p>
 
+                            {sub && (
+                                <p className="text-xs text-[#6C7689] mt-1">
+                                    {sub}
+                                </p>
+                            )}
+                        </div>
+                    ))}
                 </div>
 
                 {/* Quick Actions */}
-
-                <div className="flex items-center gap-2 mt-10 sm:mt-12 mb-4 sm:mb-6">
-
-                    <Sparkles size={22} style={{ color: "#16423C" }} />
-
-                    <h2
-
-                        className="font-display text-xl sm:text-3xl font-bold"
-
-                        style={{ color: "#16423C" }}
-
-                    >
-
+                <div className="flex items-center gap-2.5 mt-10 sm:mt-12 mb-4 sm:mb-6">
+                    <Sparkles size={20} className="text-[#8AB4F8]" />
+                    <h2 className="font-display text-xl sm:text-3xl font-bold heading-gradient">
                         Quick Actions
-
                     </h2>
-
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
-
-                    {
-
-                        quickActions.map(({ to, label, icon: Icon }) => (
-
-                            <Link
-                                key={to}
-                                to={to}
-                                className="group flex items-center justify-between rounded-2xl shadow-sm p-5 sm:p-6 transition hover:-translate-y-0.5 hover:shadow-md"
-                                style={{ backgroundColor: "#FFFFFF", border: "1px solid #E4E9E1" }}
-                            >
-
-                                <div className="flex items-center gap-3 min-w-0">
-
-                                    <div
-
-                                        className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-
-                                        style={{ backgroundColor: "#EFF4EC" }}
-
-                                    >
-
-                                        <Icon size={20} style={{ color: "#16423C" }} />
-
-                                    </div>
-
-                                    <h3
-
-                                        className="text-base sm:text-xl font-bold truncate"
-
-                                        style={{ color: "#16423C" }}
-
-                                    >
-
-                                        {label}
-
-                                    </h3>
-
+                    {quickActions.map(({ to, label, icon: Icon }) => (
+                        <Link
+                            key={to}
+                            to={to}
+                            className="group authkit-card-subtle flex items-center justify-between rounded-2xl p-5 sm:p-6 transition hover:-translate-y-0.5 hover:border-[rgba(186,208,245,0.35)]"
+                        >
+                            <div className="flex items-center gap-3.5 min-w-0">
+                                <div className="w-10 h-10 rounded-xl authkit-icon-tile flex items-center justify-center shrink-0">
+                                    <Icon size={19} className="text-[#C8DAF6]" />
                                 </div>
 
-                                <ArrowRight
+                                <h3 className="text-base sm:text-lg font-bold truncate text-[#EEF2F8]">
+                                    {label}
+                                </h3>
+                            </div>
 
-                                    size={18}
-
-                                    className="shrink-0 transition group-hover:translate-x-1"
-
-                                    style={{ color: "#6B7A73" }}
-
-                                />
-
-                            </Link>
-
-                        ))
-
-                    }
-
+                            <ArrowRight
+                                size={18}
+                                className="shrink-0 text-[#6C7689] transition group-hover:translate-x-1 group-hover:text-[#C8DAF6]"
+                            />
+                        </Link>
+                    ))}
                 </div>
-
             </div>
-
         </div>
-
     );
-
 };
 
 export default Dashboard;

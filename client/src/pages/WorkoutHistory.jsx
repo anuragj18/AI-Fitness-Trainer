@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import { History, Target, Dumbbell, CalendarDays, Eye, Trash2 } from "lucide-react";
+import { toast } from "react-toastify";
+import { History, Target, Dumbbell, CalendarDays, Eye, Trash2, Activity } from "lucide-react";
 
 const WorkoutHistory = () => {
-
     const [workouts, setWorkouts] = useState([]);
     const navigate = useNavigate();
 
@@ -13,9 +13,7 @@ const WorkoutHistory = () => {
     }, []);
 
     const fetchHistory = async () => {
-
         try {
-
             const token = localStorage.getItem("token");
 
             const response = await axios.get(
@@ -28,17 +26,12 @@ const WorkoutHistory = () => {
             );
 
             setWorkouts(response.data.workouts);
-
         } catch (error) {
-
             console.log(error);
-
         }
-
     };
 
     const deleteWorkout = async (id) => {
-
         const confirmDelete = window.confirm(
             "Are you sure you want to delete this workout?"
         );
@@ -46,7 +39,6 @@ const WorkoutHistory = () => {
         if (!confirmDelete) return;
 
         try {
-
             const token = localStorage.getItem("token");
 
             await axios.delete(
@@ -58,215 +50,107 @@ const WorkoutHistory = () => {
                 }
             );
 
-            setWorkouts(
-                workouts.filter(
-                    (workout) => workout._id !== id
-                )
-            );
+            setWorkouts(workouts.filter((workout) => workout._id !== id));
 
-            alert("Workout deleted successfully!");
-
+            toast.success("Workout deleted successfully!");
         } catch (error) {
-
             console.log(error);
-
-            alert("Failed to delete workout.");
-
+            toast.error("Failed to delete workout.");
         }
-
     };
 
     return (
-
-        <div
-            className="min-h-screen py-6 sm:py-10"
-            style={{ backgroundColor: "#F4F7F2" }}
-        >
-
-            {/* Font import — move to index.html for production */}
-
-            <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
-                .font-display { font-family: 'Space Grotesk', sans-serif; }
-                .font-body { font-family: 'Inter', sans-serif; }
-            `}</style>
-
+        <div className="min-h-screen py-6 sm:py-10">
             <div className="max-w-4xl mx-auto px-3 sm:px-6 font-body">
-
                 {/* Header */}
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+                    <div className="flex items-center gap-3">
+                        <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl authkit-icon-tile flex items-center justify-center shrink-0">
+                            <History className="text-[#C8DAF6]" size={22} />
+                        </div>
 
-                <div className="flex items-center gap-3 mb-8">
-
-                    <div
-
-                        className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center shrink-0"
-
-                        style={{ backgroundColor: "#16423C" }}
-
-                    >
-
-                        <History className="text-white" size={22} />
-
+                        <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold heading-gradient">
+                            Workout History
+                        </h1>
                     </div>
 
-                    <h1
-
-                        className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold"
-
-                        style={{ color: "#16423C" }}
-
+                    <button
+                        onClick={() => navigate("/tracker")}
+                        className="btn-authkit-primary px-4 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2 self-start sm:self-auto"
                     >
-
-                        Workout History
-
-                    </h1>
-
+                        <Activity size={16} />
+                        Open Workout Tracker
+                    </button>
                 </div>
 
-                {
+                {workouts.length === 0 ? (
+                    <div className="authkit-card rounded-2xl p-8 sm:p-10 text-center">
+                        <div className="w-14 h-14 rounded-2xl authkit-icon-tile flex items-center justify-center mx-auto mb-4">
+                            <Dumbbell size={26} className="text-[#C8DAF6]" />
+                        </div>
 
-                    workouts.length === 0 ? (
-
-                        <div
-
-                            className="rounded-2xl p-8 sm:p-10 text-center"
-
-                            style={{ backgroundColor: "#FFFFFF", border: "1px solid #E4E9E1" }}
-
-                        >
-
+                        <p className="text-base sm:text-lg text-[#98A3B8]">
+                            No workouts found yet.
+                        </p>
+                    </div>
+                ) : (
+                    <div className="space-y-4">
+                        {workouts.map((workout) => (
                             <div
-
-                                className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4"
-
-                                style={{ backgroundColor: "#EFF4EC" }}
-
+                                key={workout._id}
+                                className="authkit-card-subtle rounded-2xl p-5 sm:p-6 transition hover:border-[rgba(186,208,245,0.3)]"
                             >
+                                <div className="flex items-center gap-2">
+                                    <Target size={18} className="text-[#8AB4F8]" />
 
-                                <Dumbbell size={26} style={{ color: "#16423C" }} />
+                                    <h2 className="font-display text-lg sm:text-xl font-bold text-[#EEF2F8]">
+                                        {workout.goal}
+                                    </h2>
+                                </div>
 
-                            </div>
+                                <div className="flex flex-wrap gap-x-6 gap-y-1 mt-3 text-sm sm:text-base text-[#CBD5E1]">
+                                    <span>
+                                        <strong className="text-[#EEF2F8]">Experience:</strong> {workout.experience}
+                                    </span>
 
-                            <p className="text-base sm:text-lg" style={{ color: "#6B7A73" }}>
+                                    <span>
+                                        <strong className="text-[#EEF2F8]">Workout Days:</strong> {workout.workoutDays}
+                                    </span>
+                                </div>
 
-                                No workouts found yet.
+                                <div className="flex items-center gap-1.5 mt-3 text-xs sm:text-sm text-[#98A3B8]">
+                                    <CalendarDays size={13} />
+                                    {new Date(workout.createdAt).toLocaleDateString()}
+                                </div>
 
-                            </p>
-
-                        </div>
-
-                    ) : (
-
-                        <div className="space-y-4">
-
-                            {
-
-                                workouts.map((workout) => (
-
-                                    <div
-                                        key={workout._id}
-                                        className="rounded-2xl shadow-sm p-5 sm:p-6"
-                                        style={{ backgroundColor: "#FFFFFF", border: "1px solid #E4E9E1" }}
+                                <div className="flex gap-3 mt-5">
+                                    <button
+                                        onClick={() =>
+                                            navigate("/history/details", {
+                                                state: { workout }
+                                            })
+                                        }
+                                        className="btn-authkit-glass flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg text-sm sm:text-base font-medium"
                                     >
+                                        <Eye size={15} />
+                                        View Workout
+                                    </button>
 
-                                        <div className="flex items-center gap-2">
-
-                                            <Target size={18} style={{ color: "#16423C" }} />
-
-                                            <h2
-
-                                                className="font-display text-lg sm:text-xl font-bold"
-
-                                                style={{ color: "#16423C" }}
-
-                                            >
-
-                                                {workout.goal}
-
-                                            </h2>
-
-                                        </div>
-
-                                        <div
-
-                                            className="flex flex-wrap gap-x-6 gap-y-1 mt-3 text-sm sm:text-base"
-
-                                            style={{ color: "#1B221F" }}
-
-                                        >
-
-                                            <span>
-
-                                                <strong style={{ color: "#16423C" }}>Experience:</strong> {workout.experience}
-
-                                            </span>
-
-                                            <span>
-
-                                                <strong style={{ color: "#16423C" }}>Workout Days:</strong> {workout.workoutDays}
-
-                                            </span>
-
-                                        </div>
-
-                                        <div
-
-                                            className="flex items-center gap-1.5 mt-3 text-xs sm:text-sm"
-
-                                            style={{ color: "#6B7A73" }}
-
-                                        >
-
-                                            <CalendarDays size={13} />
-
-                                            {new Date(workout.createdAt).toLocaleDateString()}
-
-                                        </div>
-
-                                        <div className="flex gap-3 mt-5">
-
-                                            <button
-                                                onClick={() =>
-                                                    navigate("/history/details", {
-                                                        state: { workout }
-                                                    })
-                                                }
-                                                className="flex items-center gap-1.5 text-white px-4 sm:px-5 py-2 rounded-lg text-sm sm:text-base font-medium transition hover:opacity-90"
-                                                style={{ backgroundColor: "#16423C" }}
-                                            >
-                                                <Eye size={15} />
-                                                View Workout
-                                            </button>
-
-                                            <button
-                                                onClick={() => deleteWorkout(workout._id)}
-                                                className="flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg text-sm sm:text-base font-medium transition hover:opacity-90"
-                                                style={{ backgroundColor: "#FBEAEA", color: "#B3423C" }}
-                                            >
-                                                <Trash2 size={15} />
-                                                Delete
-                                            </button>
-
-                                        </div>
-
-                                    </div>
-
-                                ))
-
-                            }
-
-                        </div>
-
-                    )
-
-                }
-
+                                    <button
+                                        onClick={() => deleteWorkout(workout._id)}
+                                        className="flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg text-sm sm:text-base font-medium transition hover:opacity-90 bg-[rgba(248,113,113,0.12)] text-[#FCA5A5] border border-[rgba(248,113,113,0.25)]"
+                                    >
+                                        <Trash2 size={15} />
+                                        Delete
+                                    </button>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                )}
             </div>
-
         </div>
-
     );
-
 };
 
 export default WorkoutHistory;

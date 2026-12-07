@@ -1,13 +1,13 @@
 function FeatureCard({ icon, title, description }) {
   return (
-    <div className="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition">
-      <div className="text-5xl">{icon}</div>
+    <div className="authkit-card p-6 rounded-2xl transition hover:-translate-y-1">
+      <div className="text-4xl text-[#C8DAF6]">{icon}</div>
 
-      <h2 className="text-2xl font-bold mt-4">
+      <h2 className="font-display text-2xl font-bold mt-4 text-[#EEF2F8]">
         {title}
       </h2>
 
-      <p className="text-gray-600 mt-3">
+      <p className="text-[#98A3B8] mt-3">
         {description}
       </p>
     </div>
