@@ -30,7 +30,11 @@ const Signup = () => {
         try {
             const response = await axios.post(
                 `${import.meta.env.VITE_API_URL}/auth/signup`,
-                formData
+                {
+                    name: formData.name.trim(),
+                    email: formData.email.trim(),
+                    password: formData.password,
+                }
             );
 
             toast.success(response.data.message || "Account Created Successfully! 🎉");
@@ -45,9 +49,10 @@ const Signup = () => {
                 navigate("/login");
             }, 1500);
         } catch (error) {
-            toast.error(
-                error.response?.data?.message || "Something went wrong!"
-            );
+            const msg = error.response
+                ? error.response.data?.message || "Something went wrong!"
+                : "Cannot reach server. Please check your connection or retry in a few seconds.";
+            toast.error(msg);
         } finally {
             setLoading(false);
         }
