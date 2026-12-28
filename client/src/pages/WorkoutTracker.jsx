@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useCallback } from "react";
 import axios from "axios";
 import { useLocation } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -117,9 +117,29 @@ const WorkoutTracker = () => {
 
     const apiUrl = import.meta.env.VITE_API_URL;
 
+    const fetchTrackerData = useCallback(async () => {
+        try {
+            const token = localStorage.getItem("token");
+            const headers = { Authorization: `Bearer ${token}` };
+
+            const [logsRes, statsRes, plansRes] = await Promise.all([
+                axios.get(`${apiUrl}/workout-logs`, { headers }),
+                axios.get(`${apiUrl}/workout-logs/stats`, { headers }),
+                axios.get(`${apiUrl}/workout/history`, { headers })
+            ]);
+
+            setLogs(logsRes.data.logs || []);
+            if (statsRes.data.stats) setStats(statsRes.data.stats);
+            setSavedPlans(plansRes.data.workouts || []);
+        } catch (error) {
+            console.log(error);
+            toast.error("Failed to load workout tracking data.");
+        }
+    }, [apiUrl]);
+
     useEffect(() => {
         fetchTrackerData();
-    }, []);
+    }, [fetchTrackerData]);
 
     // Handle prefill when navigated from Workout / WorkoutDetails
     useEffect(() => {
@@ -143,26 +163,6 @@ const WorkoutTracker = () => {
         }, 1000);
         return () => clearInterval(interval);
     }, [timerRunning]);
-
-    const fetchTrackerData = async () => {
-        try {
-            const token = localStorage.getItem("token");
-            const headers = { Authorization: `Bearer ${token}` };
-
-            const [logsRes, statsRes, plansRes] = await Promise.all([
-                axios.get(`${apiUrl}/workout-logs`, { headers }),
-                axios.get(`${apiUrl}/workout-logs/stats`, { headers }),
-                axios.get(`${apiUrl}/workout/history`, { headers })
-            ]);
-
-            setLogs(logsRes.data.logs || []);
-            if (statsRes.data.stats) setStats(statsRes.data.stats);
-            setSavedPlans(plansRes.data.workouts || []);
-        } catch (error) {
-            console.log(error);
-            toast.error("Failed to load workout tracking data.");
-        }
-    };
 
     const planDayOptions = useMemo(() => {
         const opts = [];
