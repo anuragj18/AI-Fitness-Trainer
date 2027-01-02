@@ -24,9 +24,12 @@ const Chatbot = () => {
     const bottomRef = useRef(null);
 
     useEffect(() => {
-        bottomRef.current?.scrollIntoView({
-            behavior: "smooth"
-        });
+        if (messages.length > 0) {
+            bottomRef.current?.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+        }
     }, [messages]);
 
     const sendMessage = async (overrideText) => {

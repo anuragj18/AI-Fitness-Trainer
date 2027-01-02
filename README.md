@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-An AI-powered fitness platform that generates personalized workout plans, diet recommendations, and AI fitness guidance using Google Gemini AI.
+An AI-powered fitness platform featuring an obsidian-slate glass UI, personalized workout &amp; diet generation via Google Gemini AI, a full-stack Workout Tracking System, progress analytics, and an intelligent AI Fitness Coach.
 </p>
 
 ---
@@ -36,60 +36,51 @@ https://ai-fitness-trainer-backend-0ygs.onrender.com
 
 # ✨ Features
 
+### 🎨 Dark Glassmorphic Design System
+
+- Obsidian-slate canvas with subtle architectural grid, overhead spotlight accents, and frosted glass surfaces
+- Cohesive dark glassmorphic toast notifications (`react-toastify`)
+
 ### 🔐 Authentication
 
-- Secure JWT Authentication
-- User Registration
-- Login & Logout
-- Protected Routes
+- Secure JWT Authentication with case-insensitive email login & registration
+- Protected Routes & SPA routing support on Vercel
 
-### 🏋️ Workout Generator
+### 🏋️ AI Workout Generator
 
-- AI-generated personalized workouts
-- Goal-based workout plans
+- AI-generated personalized multi-day workout plans
+- Goal-based workout splits (Muscle Gain, Fat Loss, Strength, General Fitness)
 - Beginner / Intermediate / Advanced support
+- One-click **Track This Day** launch into the Workout Tracker
 
-### 🥗 Diet Planner
+### 📊 Workout Tracking System
 
-- AI-powered diet recommendations
-- Personalized meal suggestions
-- Healthy nutrition guidance
+- Live session stopwatch (`Start` / `Pause` / `Reset`) and duration/calorie logging
+- Import exercises directly from saved AI Workout Plans or add custom exercises
+- Set-by-set weight (`kg`), reps, and completion tracking with live volume calculation
+- Training volume trend area chart, consecutive-day streak counter, and automatic Personal Records (PRs) leaderboard
+- Expandable workout session history with delete management
+
+### 🥗 AI Diet Planner
+
+- AI-powered meal plans tailored to body metrics, goals, and dietary preferences
+- Vegetarian, Non-Vegetarian, and Vegan support with meal-by-meal breakdown
 
 ### 🤖 AI Fitness Coach
 
-- Ask fitness questions
-- Nutrition advice
-- Workout guidance
-- Motivation and fitness tips
+- Interactive conversational AI coach powered by Google Gemini
+- Quick fitness prompts and saved session history
 
 ### 📈 Progress Tracker
 
-- Save weight & height
-- BMI Calculation
-- Weight history
-- Progress visualization
+- Log weight & height entries over time
+- Automatic BMI calculation & status badge
+- Interactive Recharts weight trend visualization
 
-### 👤 User Profile
+### 👤 User Profile & History
 
-- Update personal details
-- Fitness goals
-- Experience level
-
-### 📜 History
-
-- Workout History
-- Diet History
-
-### 📱 Responsive Design
-
-- Desktop
-- Tablet
-- Mobile Friendly
-
-### 🔔 Notifications
-
-- React Toastify
-- Success & Error Messages
+- Manage personal metrics, fitness goals, and experience level
+- Dedicated Workout History and Diet History views
 
 ---
 
@@ -97,37 +88,33 @@ https://ai-fitness-trainer-backend-0ygs.onrender.com
 
 ## Frontend
 
-- React.js
-- Vite
-- Tailwind CSS
+- React.js 19
+- Vite 8
+- Tailwind CSS v4
 - Axios
 - React Router DOM
 - React Toastify
 - Recharts
 - Framer Motion
-- Lucide React
-- React Icons
+- Lucide React & React Icons
 
 ## Backend
 
 - Node.js
-- Express.js
-- MongoDB Atlas
-- Mongoose
-- JWT Authentication
-- bcryptjs
-- CORS
-- dotenv
+- Express.js 5
+- MongoDB Atlas & Mongoose
+- JWT Authentication & bcryptjs
+- CORS & dotenv
 
 ## AI
 
-- Google Gemini AI API
+- Google Gemini AI API (`@google/generative-ai`)
 
 ## Deployment
 
-- Vercel
-- Render
-- MongoDB Atlas
+- Vercel (Frontend + SPA rewrite config)
+- Render (Backend API)
+- MongoDB Atlas (Database)
 
 ---
 
@@ -141,18 +128,48 @@ AI-Fitness-Trainer
 │   │   ├── assets
 │   │   ├── components
 │   │   ├── pages
-│   │   ├── context
+│   │   │   ├── Chatbot.jsx
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── Diet.jsx
+│   │   │   ├── DietDetails.jsx
+│   │   │   ├── DietHistory.jsx
+│   │   │   ├── Home.jsx
+│   │   │   ├── Login.jsx
+│   │   │   ├── Profile.jsx
+│   │   │   ├── Progress.jsx
+│   │   │   ├── Signup.jsx
+│   │   │   ├── Workout.jsx
+│   │   │   ├── WorkoutDetails.jsx
+│   │   │   ├── WorkoutHistory.jsx
+│   │   │   └── WorkoutTracker.jsx
+│   │   ├── services
 │   │   ├── App.jsx
+│   │   ├── index.css
 │   │   └── main.jsx
+│   ├── vercel.json
 │   └── package.json
 │
 ├── server
 │   ├── config
 │   ├── controllers
+│   │   ├── authController.js
+│   │   ├── chatController.js
+│   │   ├── dashboardController.js
+│   │   ├── dietController.js
+│   │   ├── profileController.js
+│   │   ├── progressController.js
+│   │   ├── workoutController.js
+│   │   └── workoutLogController.js
 │   ├── middleware
 │   ├── models
+│   │   ├── Chat.js
+│   │   ├── Diet.js
+│   │   ├── Progress.js
+│   │   ├── User.js
+│   │   ├── Workout.js
+│   │   └── WorkoutLog.js
 │   ├── routes
-│   ├── utils
+│   ├── services
 │   ├── server.js
 │   └── package.json
 │
@@ -173,17 +190,17 @@ AI-Fitness-Trainer
 |-------|--------|
 | ![](screenshots/login.png) | ![](screenshots/signup.png) |
 
-| Workout | Diet |
-|---------|------|
-| ![](screenshots/workout.png) | ![](screenshots/diet.png) |
+| Workout Generator | Workout Tracker |
+|-------------------|-----------------|
+| ![](screenshots/workout.png) | ![](screenshots/tracker.png) |
 
-| AI Coach | Progress |
-|----------|----------|
-| ![](screenshots/chatbot.png) | ![](screenshots/progress.png) |
+| Diet Planner | Progress Tracker |
+|--------------|------------------|
+| ![](screenshots/diet.png) | ![](screenshots/progress.png) |
 
-| Profile |
-|---------|
-| ![](screenshots/profile.png) |
+| AI Coach | Profile |
+|----------|---------|
+| ![](screenshots/chatbot.png) | ![](screenshots/profile.png) |
 
 ---
 
@@ -252,37 +269,6 @@ npm run dev
 cd client
 npm run dev
 ```
-
----
-
-# 🚀 Future Improvements
-
-- 🌙 Dark Mode
-- 📄 Export Workout & Diet as PDF
-- 📅 Workout Calendar
-- 💧 Water Intake Tracker
-- 😴 Sleep Tracker
-- 🏆 Achievement Badges
-- 📷 Progress Photos
-- 📊 Weekly Analytics Dashboard
-- 📧 Email Notifications
-- 🔔 Daily Workout Reminders
-
----
-
-# 🎯 Learning Outcomes
-
-Through this project I learned:
-
-- Full Stack MERN Development
-- REST API Design
-- JWT Authentication
-- MongoDB Atlas Integration
-- Google Gemini AI Integration
-- State Management in React
-- Responsive UI Development
-- Deployment with Vercel & Render
-- Git & GitHub Workflow
 
 ---
 

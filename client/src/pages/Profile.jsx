@@ -87,10 +87,12 @@ const Profile = () => {
 
                     <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-8 text-center sm:text-left">
                         {/* Avatar */}
-                        <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl authkit-icon-tile flex items-center justify-center text-3xl sm:text-4xl font-bold shrink-0 font-display heading-gradient">
-                            {formData.name
-                                ? formData.name.charAt(0).toUpperCase()
-                                : "U"}
+                        <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl authkit-icon-tile flex items-center justify-center text-3xl sm:text-4xl font-bold shrink-0 font-display">
+                            <span className="heading-gradient">
+                                {formData.name
+                                    ? formData.name.charAt(0).toUpperCase()
+                                    : "U"}
+                            </span>
                         </div>
 
                         <div className="min-w-0">
